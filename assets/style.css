@@ -218,3 +218,27 @@ section.band-sky .btn.ghost:hover,section.band-lime .btn.ghost:hover,section.ban
 .prod .price small{font-weight:600;color:var(--muted);font-size:12.5px}
 .usbadge{display:inline-block;background:#EAF4FF;color:#1B4E8A;border:1px solid #BBD8F5;border-radius:0;font-size:12px;font-weight:700;padding:3px 9px;margin-bottom:8px}
 .prod .ext-link{font-size:13px;font-weight:700;margin-bottom:10px;display:inline-block}
+
+/* logo tiles (首页: 英文媒体 + 签约伙伴)。第三方 logo 是给浅底做的官方彩色文件, 不改色:
+   一律放白底小格; 只有白色版的 logo 用 .on-dark 深底格 */
+.band-label{margin:44px 0 16px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:center;color:#9AA5B1}
+.logo-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none}
+.logo-tiles.media-tiles{grid-template-columns:repeat(6,1fr)}
+.logo-tile{display:flex;align-items:center;justify-content:center;min-height:108px;padding:16px;background:#fff;border:1px solid var(--line)}
+.logo-tile img{height:var(--h,44px);width:auto;max-width:78%;object-fit:contain}
+.logo-tile.on-dark{background:var(--carbon-2);border-color:var(--carbon-2)}
+.logo-tile .name{font-size:26px;font-weight:800;letter-spacing:.5px;color:var(--ink)}
+.ptrack{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ptrack:last-child{border-bottom:1px solid var(--line)}
+.ptrack h3{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red)}
+@media(max-width:900px){
+  .logo-tiles.media-tiles{grid-template-columns:repeat(3,1fr)}
+  .ptrack{grid-template-columns:1fr;gap:12px;padding:20px 0}
+}
+@media(max-width:600px){
+  .logo-tiles{gap:8px}
+  .logo-tiles.media-tiles{grid-template-columns:repeat(2,1fr)}
+  .logo-tile{min-height:84px;padding:10px}
+  .logo-tile img{height:calc(var(--h,44px)*.72);max-width:86%}
+  .logo-tile .name{font-size:20px}
+}
