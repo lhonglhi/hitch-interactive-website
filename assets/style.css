@@ -45,7 +45,7 @@ header{background:var(--carbon);border-bottom:1px solid var(--carbon-line)}
 .hero img.fg{position:absolute;right:6%;bottom:0;height:90%;width:auto;z-index:1}
 .hero .wrap{position:relative;z-index:3;padding-top:70px;padding-bottom:70px}
 @media(max-width:900px){.hero img.fg{right:-6%;height:62%;opacity:.5}
-.hero:before{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.6) 55%,rgba(0,0,0,.5) 100%)}
+.hero:before{background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.72) 100%)}
 .hero .sub{max-width:none}}
 .hero .kicker{color:var(--lime)}
 .hero h1{color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.85)}
@@ -54,6 +54,7 @@ header{background:var(--carbon);border-bottom:1px solid var(--carbon-line)}
 .kicker{color:var(--red);font-weight:700;letter-spacing:3px;font-size:13px;text-transform:uppercase}
 h1{font-size:50px;font-weight:700;line-height:1.15;color:var(--ink);margin:14px 0 18px;max-width:850px}
 h1 .r{color:var(--lime)}
+h1 .nb{display:inline-block}  /* 中文标题按词组断行, 不把「物理」「时刻」拆成两行 */
 .sub{font-size:18px;color:var(--muted);max-width:760px}
 .btns{margin-top:28px;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px}
 .btn{display:inline-block;padding:13px 26px;border-radius:0;font-weight:700;font-size:15px;border:1.5px solid transparent;text-align:center;white-space:nowrap}
