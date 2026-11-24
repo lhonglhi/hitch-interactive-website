@@ -6,7 +6,7 @@
 <title>Hitch Interactive — A Hitchhiker's Guide to Embodied AI</title>
 <meta name="description" content="Hitch Interactive is the Physical-AI hub: competitions, learning, the robotics superstore, and embodied-AI services.">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="assets/style.css?v=20261124a">
+<link rel="stylesheet" href="assets/style.css?v=20261124b">
 <link rel="icon" href="assets/favicon.svg">
 <script src="assets/i18n.js?v=20261120zh"></script>
 <script src="assets/inquiry.js?v=20261120zh"></script>
@@ -61,7 +61,7 @@
 </div>
 
 <!-- ============ platform (bento) ============ -->
-<!-- 11-24 厂长定: 把 redesign-a-dark 首页的平台板块搬过来放 hero 下面, 只留上面三张 (开源技术栈 / 数据集 / 竞技场), 机器人 (超市) 和学院两张不要; 句子里的破折号换成冒号; 标题右边的导语、卡片左上角的状态标 (抢先体验 / 进行中) 去掉; 数据集的图 = assets/tile-datasets.svg (logo 外轮廓放平叠成一摞, 出图 源素材/hero-art/make_data_tile.py) -->
+<!-- 11-24 厂长定: 把 redesign-a-dark 首页的平台板块搬过来放 hero 下面, 只留上面三张 (开源技术栈 / 数据集 / 竞技场; 竞技场同日改名排行榜, 图 = assets/tile-leaderboard.svg, 几摞高矮不一的 logo 轮廓 = 名次, 出图 源素材/hero-art/make_rank_tile.py), 机器人 (超市) 和学院两张不要; 句子里的破折号换成冒号; 标题右边的导语、卡片左上角的状态标 (抢先体验 / 进行中) 去掉; 数据集的图 = assets/tile-datasets.svg (logo 外轮廓放平叠成一摞, 出图 源素材/hero-art/make_data_tile.py) -->
 <section>
   <div class="wrap">
     <div class="sec-head">
@@ -87,7 +87,7 @@
       </a>
 
       <a class="tile" href="https://finance.yahoo.com/technology/ai/articles/joyx-hitch-interactive-form-strategic-000900581.html" target="_blank" rel="noopener">
-        <div class="tile-media"><img src="assets/tile-datasets.svg" alt="" loading="lazy"></div>
+        <div class="tile-media art"><img src="assets/tile-datasets.svg" alt="" loading="lazy"></div>
         <div class="tile-foot">
           <div><h3 data-zh="数据集">Datasets</h3><p data-zh="与 JOYX 共建度量级真实世界训练数据。">Metric-accurate, real-to-real robot training data, with JOYX.</p></div>
           <span class="go">→</span>
@@ -95,9 +95,9 @@
       </a>
 
       <a class="tile wide-m" href="https://hitchopen.ai" target="_blank" rel="noopener">
-        <div class="tile-media"><img src="assets/photo-hope-whrg-final.jpg" alt="HOPE humanoid ping-pong final at the World Humanoid Robot Games" loading="lazy"></div>
+        <div class="tile-media art"><img src="assets/tile-leaderboard.svg" alt="" loading="lazy"></div>
         <div class="tile-foot">
-          <div><h3 data-zh="竞技场">Arenas</h3><p data-zh="Hitch Open AI 自主决策乒乓挑战赛与天门山 AI 竞速：真实世界的基准测试。">HOPE AI Challenge and Tianmen AI racing: benchmarks in the real world.</p></div>
+          <div><h3 data-zh="排行榜">Leaderboard</h3><p data-zh="Hitch Open AI 自主决策乒乓挑战赛与天门山 AI 竞速：真实世界的基准测试。">HOPE AI Challenge and Tianmen AI racing: benchmarks in the real world.</p></div>
           <span class="go">→</span>
         </div>
       </a>
@@ -290,37 +290,7 @@
   </div>
 </section>
 
-<!-- ============ vision: orbital compute (同 redesign-a-dark 首页的那段; 不点名合作方) ============ -->
-<section class="orbit">
-  <div class="orbit-art" aria-hidden="true">
-    <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
-    <div class="core"></div>
-    <div class="sat"><i></i></div><div class="sat s2"><i></i></div><div class="sat s3"><i></i></div>
-  </div>
-  <div class="wrap">
-    <div class="eyebrow" data-zh="愿景">Vision</div>
-    <h2 data-zh="物理智能<br>由太空算力驱动">Physical intelligence<br>powered from orbit</h2>
-    <p class="lead" data-zh="让物理 AI 从 AlphaGo 时刻走向全球部署，需要的算力终将超出地面电网的承载。我们会用太空算力支撑这条路：太阳能供电、全天候运行、规模不受地面限制。">Maturing physical AI from AlphaGo moments to global deployment will take more compute than the ground can supply. We will use space-based compute to get there: solar-powered, always on, and scaling beyond Earth's grid.</p>
-    <!-- 三张卡 = hero 那句话的三段: AlphaGo 时刻 (赛场) → 全球部署 (开源模型 / 排行榜 / 参考设计) → 太空算力 (部署规模上去以后的训练与仿真) -->
-    <div class="road">
-      <div class="card">
-        <span class="status" data-zh="现在">Now</span>
-        <h3 data-zh="AlphaGo 时刻">AlphaGo moments</h3>
-        <p data-zh="锦标赛在实机赛场上为物理 AI 技能排名：天门山九十九道弯，世界人形机器人运动会的乒乓赛项。">Championships that rank physical AI skills in live arenas, from Tianmen Mountain's 99 bends to humanoid ping-pong at the World Humanoid Robot Games.</p>
-      </div>
-      <div class="card">
-        <span class="status soon" data-zh="下一步">Next</span>
-        <h3 data-zh="全球部署">Global deployment</h3>
-        <p data-zh="开源模型、排行榜和参考设计，把赛场上验证过的技能带到全球各地的机器人上。">Open models, leaderboards and reference designs carry those skills from the arena to robots deployed worldwide.</p>
-      </div>
-      <div class="card">
-        <span class="status soon" data-zh="远期">Long term</span>
-        <h3 data-zh="太空算力">Space-based compute</h3>
-        <p data-zh="今天在硅谷训练；部署规模上去以后，训练与仿真将运行在轨道算力上。">Trained in Silicon Valley today; as deployment scales, training and simulation will run on orbital compute.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- 愿景板块 (太空算力, section.orbit) 11-24 厂长说先去掉 (老板暂时不放); 样式还在 style.css, 文案在 git 历史 b6c5045 里, 要放回来从那里拿 -->
 
 <footer>
   <div class="wrap">

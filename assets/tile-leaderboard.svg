@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" fill="none">
+<defs>
+<path id="h" d="M197.379 50.1285C185.183 50.1296 173.424 54.6746 164.398 62.8767C155.372 71.0788 149.725 82.3496 148.56 94.49C148.502 95.5966 148.011 96.6357 147.193 97.3827C146.374 98.1297 145.294 98.5243 144.187 98.481C143.08 98.4378 142.034 97.9603 141.276 97.1517C140.519 96.3431 140.11 95.2684 140.139 94.1607V70.2772V70.0695C140.139 51.4859 132.756 33.6636 119.616 20.523C106.475 7.3824 88.6531 0 70.0695 0C51.486 0 33.6632 7.3824 20.5227 20.523C7.38216 33.6636 0 51.4859 0 70.0695C0.00698231 70.1385 0.00698231 70.2082 0 70.2772V210.402C0.427237 226.508 6.99703 241.842 18.3632 253.262C29.7293 264.682 45.0315 271.323 61.1358 271.826C77.24 272.329 92.9273 266.656 104.984 255.968C117.041 245.279 124.555 230.386 125.986 214.337C126.05 213.265 126.521 212.259 127.303 211.523C128.085 210.787 129.119 210.379 130.193 210.38H130.322C131.396 210.379 132.43 210.787 133.212 211.523C133.994 212.259 134.465 213.265 134.529 214.337C135.514 228.85 142.103 242.41 152.904 252.153C163.705 261.896 177.871 267.057 192.407 266.546C206.944 266.035 220.713 259.892 230.803 249.415C240.893 238.938 246.513 224.948 246.477 210.402V98.3679C246.279 85.4868 241.016 73.2018 231.827 64.1731C222.638 55.1444 210.261 50.0987 197.379 50.1285Z" vector-effect="non-scaling-stroke"/>
+<path id="i" d="M154.975 121.481C151.41 121.481 147.99 122.898 145.469 125.419C142.947 127.94 141.531 131.36 141.531 134.926V139.784C141.471 141.681 140.677 143.48 139.314 144.801C137.951 146.122 136.127 146.861 134.229 146.861C132.332 146.861 130.508 146.122 129.145 144.801C127.782 143.48 126.987 141.681 126.928 139.784V127.556C127.007 124.296 126.433 121.054 125.24 118.02C124.047 114.985 122.259 112.22 119.982 109.887C117.704 107.554 114.983 105.7 111.979 104.434C108.974 103.168 105.746 102.516 102.486 102.516C99.2256 102.516 95.9979 103.168 92.9932 104.434C89.9886 105.7 87.2675 107.554 84.9901 109.887C82.7127 112.22 80.925 114.985 79.7321 118.02C78.5393 121.054 77.9654 124.296 78.0443 127.556V176.59C78.2439 181.967 80.5205 187.057 84.3953 190.791C88.2702 194.525 93.4415 196.611 98.8224 196.611C104.203 196.611 109.375 194.525 113.25 190.791C117.125 187.057 119.401 181.967 119.601 176.59V169.248C119.66 167.351 120.455 165.552 121.818 164.231C123.181 162.91 125.004 162.172 126.902 162.172C128.8 162.172 130.624 162.91 131.987 164.231C133.349 165.552 134.145 167.351 134.204 169.248C134.375 173.684 136.26 177.879 139.463 180.952C142.665 184.024 146.936 185.734 151.375 185.72C155.813 185.706 160.073 183.97 163.256 180.877C166.44 177.785 168.299 173.577 168.441 169.141V134.961C168.443 133.192 168.096 131.439 167.42 129.804C166.744 128.169 165.753 126.682 164.502 125.43C163.252 124.178 161.767 123.185 160.132 122.508C158.497 121.83 156.745 121.481 154.975 121.481Z" vector-effect="non-scaling-stroke"/>
+<filter id="b1" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="560"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="b2" filterUnits="userSpaceOnUse" x="0" y="0" width="1200" height="560"><feGaussianBlur stdDeviation="6"/></filter>
+<linearGradient id="top" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="92" y2="292"><stop offset="0" stop-color="#FF6400" stop-opacity=".30"/><stop offset="1" stop-color="#FF6400" stop-opacity=".10"/></linearGradient>
+</defs>
+<use href="#h" transform="translate(230 430) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(230 430) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.200" stroke-width="1.5"/>
+<use href="#h" transform="translate(230 396) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(230 396) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.250" stroke-width="1.5"/>
+<use href="#h" transform="translate(230 362) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(230 362) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.300" stroke-width="1.5"/>
+<use href="#h" transform="translate(230 328) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(230 328) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.350" stroke-width="1.5"/>
+<use href="#h" transform="translate(230 294) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(230 294) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.620" stroke-width="1.5"/>
+<use href="#h" transform="translate(600 430) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(600 430) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.160" stroke-width="1.5"/>
+<use href="#h" transform="translate(600 396) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(600 396) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.193" stroke-width="1.5"/>
+<use href="#h" transform="translate(600 362) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(600 362) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.247" stroke-width="1.5"/>
+<use href="#h" transform="translate(600 328) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(600 328) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.313" stroke-width="1.5"/>
+<use href="#h" transform="translate(600 294) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(600 294) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.388" stroke-width="1.5"/>
+<use href="#h" transform="translate(600 260) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(600 260) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.472" stroke-width="1.5"/>
+<use href="#h" transform="translate(600 226) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(600 226) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.563" stroke-width="1.5"/>
+<g filter="url(#b1)"><use href="#h" transform="translate(600 192) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FF6400" stroke-opacity=".5" stroke-width="34"/></g>
+<g filter="url(#b2)"><use href="#h" transform="translate(600 192) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FF6400" stroke-opacity=".6" stroke-width="7"/></g>
+<use href="#h" transform="translate(600 192) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(600 192) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="url(#top)" stroke="#FFB27A" stroke-width="2"/>
+<use href="#i" transform="translate(600 192) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity=".9" stroke-width="1.5"/>
+<use href="#h" transform="translate(970 430) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(970 430) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.200" stroke-width="1.5"/>
+<use href="#h" transform="translate(970 396) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(970 396) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.300" stroke-width="1.5"/>
+<use href="#h" transform="translate(970 362) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" fill="#141414"/>
+<use href="#h" transform="translate(970 362) matrix(0.866 -0.25 0.5 0.433 0 0) translate(-123.5 -136)" stroke="#FFB27A" stroke-opacity="0.620" stroke-width="1.5"/>
+</svg>
