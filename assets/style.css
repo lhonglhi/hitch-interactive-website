@@ -209,12 +209,13 @@ footer a:hover{color:#fff}
 .hero.photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
 .hero.photo:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.74) 0%,rgba(10,10,10,.64) 30%,rgba(10,10,10,.70) 62%,#0A0A0A 100%)}
 .hero.photo .sub{color:#D4D4D4}
-/* hero · horizon (首页 11-23 起用这版; 上面 .hero.photo 是之前字压在照片上的那版, 留着备用): 大 hero, 字居中, 底部一条自己画的地平线 (assets/hero-horizon.svg, 出图脚本在 源素材/hero-art/) */
-.hero.horizon{padding:112px 0 420px}
-.hero.horizon h1{margin-top:0}
-.hero-art{position:absolute;left:0;right:0;bottom:0;height:460px;z-index:0;pointer-events:none;background:url(hero-horizon.svg) 50% 100%/2800px 460px no-repeat;
-  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
-.hero.horizon + .honor{margin-top:-104px;padding-bottom:48px}
+/* hero · brand (首页 11-24 起用这版; 上面 .hero.photo 是之前字压在照片上的那版, 留着备用): 大 hero, 字居中, 底部升起一个很大的 logo 图形 (assets/hero-h.svg = HI-Logo2 的外轮廓, 只露上半截; 出图脚本在 源素材/hero-art/make_brand.py)
+   图里 logo 宽 741px (画布 2800×530, 圆顶最高点离画布顶 150, 往下露 380); 900 以下 logo 宽 = 78vw, 600 以下 = 114vw (两边出血) */
+.hero.brand{padding:96px 0 470px}
+.hero.brand h1{margin-top:0}
+.hero-art{position:absolute;left:0;right:0;bottom:0;height:530px;z-index:0;pointer-events:none;background:url(hero-h.svg) 50% 100%/2800px 530px no-repeat;
+  -webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.hero.brand + .honor{margin-top:0;padding:40px 0;border-top:1px solid var(--line)}
 .stars{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
   background-image:
     radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 27% 68%,#fff,transparent),
@@ -362,7 +363,8 @@ footer a:hover{color:#fff}
   .hero{padding:100px 0 160px}
   .hero.photo{padding:110px 0 130px}
   .hero.photo .bg{object-position:80% 40%}
-  .hero.horizon{padding:88px 0 410px}
+  .hero.brand{padding:88px 0 calc(40vw + 80px)}
+  .hero-art{height:55.8vw;background-size:294.7vw 55.8vw}
   .road{grid-template-columns:1fr}
   .orbit-art{width:640px;height:640px}
   .orbit-art .ring.r2,.orbit-art .sat.s2{inset:80px}
@@ -379,9 +381,9 @@ footer a:hover{color:#fff}
   .g4,.g3,.g2,.stats.s3,footer .cols,.bento,.start{grid-template-columns:1fr}
   .tile,.tile.w3,.tile.wide-m{grid-column:1/-1}
   h1,.hero h1{font-size:38px}
-  .hero.horizon{padding:64px 0 316px}
-  .hero-art{height:345px;background-size:2100px 345px}
-  .hero.horizon + .honor{margin-top:-85px;padding-bottom:40px}
+  .hero.brand{padding:64px 0 calc(58.5vw + 64px)}
+  .hero-art{height:81.5vw;background-size:430.8vw 81.5vw}
+  .hero.brand + .honor{padding:28px 0}
   /* 手机页头: 一行 (logo + 联系销售 + 语言 + 菜单按钮), 导航收进菜单, 点按钮往下展开 */
   .nav{height:56px;padding:0 16px;row-gap:0}
   .nav .actions{gap:6px}
