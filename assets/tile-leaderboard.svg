@@ -5,16 +5,15 @@
 <linearGradient id="top" gradientUnits="objectBoundingBox" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF6400" stop-opacity=".42"/><stop offset="1" stop-color="#FF6400" stop-opacity=".18"/></linearGradient>
 <linearGradient id="wall" gradientUnits="objectBoundingBox" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FF6400" stop-opacity=".22"/><stop offset=".8" stop-color="#FF6400" stop-opacity="0"/></linearGradient>
 </defs>
-<path d="M768 460V580A150 75 0 0 0 1068 580V460A150 75 0 0 0 768 460Z" fill="#141414"/>
-<path d="M768 460V580A150 75 0 0 0 1068 580V460A150 75 0 0 0 768 460Z" stroke="#FFB27A" stroke-opacity="0.42" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-<ellipse cx="918" cy="460" rx="150" ry="75" fill="#141414" stroke="#FFB27A" stroke-opacity="0.42" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-<path d="M132 375V580A150 75 0 0 0 432 580V375A150 75 0 0 0 132 375Z" fill="#141414"/>
-<path d="M132 375V580A150 75 0 0 0 432 580V375A150 75 0 0 0 132 375Z" stroke="#FFB27A" stroke-opacity="0.55" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-<ellipse cx="282" cy="375" rx="150" ry="75" fill="#141414" stroke="#FFB27A" stroke-opacity="0.55" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-<g filter="url(#b1)"><ellipse cx="600" cy="255" rx="150" ry="75" stroke="#FF6400" stroke-opacity=".75" stroke-width="52"/></g>
-<g filter="url(#b2)"><ellipse cx="600" cy="255" rx="150" ry="75" stroke="#FF6400" stroke-opacity=".7" stroke-width="9"/></g>
-<path d="M450 255V580A150 75 0 0 0 750 580V255A150 75 0 0 0 450 255Z" fill="#141414"/>
-<path d="M450 255V580A150 75 0 0 0 750 580V255A150 75 0 0 0 450 255Z" fill="url(#wall)" stroke="#FFB27A" stroke-opacity=".55" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
-<ellipse cx="600" cy="255" rx="150" ry="75" fill="#141414"/>
-<ellipse cx="600" cy="255" rx="150" ry="75" fill="url(#top)" stroke="#FFB27A" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<g filter="url(#b1)"><rect x="-320" y="-250" width="640" height="92" rx="46" transform="translate(574 345) matrix(1.13 -0.32 0.65 0.56 0 0)" stroke="#FF6400" stroke-opacity=".5" stroke-width="40"/></g>
+<g filter="url(#b2)"><rect x="-320" y="-250" width="640" height="92" rx="46" transform="translate(574 345) matrix(1.13 -0.32 0.65 0.56 0 0)" stroke="#FF6400" stroke-opacity=".6" stroke-width="8"/></g>
+<rect x="-320" y="-250" width="640" height="92" rx="46" transform="translate(574 367) matrix(1.13 -0.32 0.65 0.56 0 0)" fill="#141414" stroke="#FFB27A" stroke-opacity=".45" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect x="-320" y="-250" width="640" height="92" rx="46" transform="translate(574 345) matrix(1.13 -0.32 0.65 0.56 0 0)" fill="#141414"/>
+<rect x="-320" y="-250" width="640" height="92" rx="46" transform="translate(574 345) matrix(1.13 -0.32 0.65 0.56 0 0)" fill="url(#top)" stroke="#FFB27A" stroke-width="2" vector-effect="non-scaling-stroke"/>
+<rect x="-320" y="-114" width="520" height="92" rx="46" transform="translate(574 367) matrix(1.13 -0.32 0.65 0.56 0 0)" fill="#141414" stroke="#FFB27A" stroke-opacity="0.28" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect x="-320" y="-114" width="520" height="92" rx="46" transform="translate(574 345) matrix(1.13 -0.32 0.65 0.56 0 0)" fill="#141414" stroke="#FFB27A" stroke-opacity="0.50" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect x="-320" y="22" width="400" height="92" rx="46" transform="translate(574 367) matrix(1.13 -0.32 0.65 0.56 0 0)" fill="#141414" stroke="#FFB27A" stroke-opacity="0.22" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect x="-320" y="22" width="400" height="92" rx="46" transform="translate(574 345) matrix(1.13 -0.32 0.65 0.56 0 0)" fill="#141414" stroke="#FFB27A" stroke-opacity="0.40" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect x="-320" y="158" width="290" height="92" rx="46" transform="translate(574 367) matrix(1.13 -0.32 0.65 0.56 0 0)" fill="#141414" stroke="#FFB27A" stroke-opacity="0.17" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<rect x="-320" y="158" width="290" height="92" rx="46" transform="translate(574 345) matrix(1.13 -0.32 0.65 0.56 0 0)" fill="#141414" stroke="#FFB27A" stroke-opacity="0.30" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
 </svg>
