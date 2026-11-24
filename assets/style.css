@@ -209,16 +209,12 @@ footer a:hover{color:#fff}
 .hero.photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
 .hero.photo:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.74) 0%,rgba(10,10,10,.64) 30%,rgba(10,10,10,.70) 62%,#0A0A0A 100%)}
 .hero.photo .sub{color:#D4D4D4}
-/* hero · split (首页 11-23 起用这版; 上面 .hero.photo 是之前字压在照片上的那版, 留着备用): 左边文字, 右边一张完整的照片 */
-.hero.split{padding:88px 0 96px;text-align:left}
-.hero.split .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:72px;align-items:center}
-.hero.split h1{margin:0 0 24px;font-size:52px;max-width:none}
-.hero.split .sub{margin:0;max-width:540px}
-.hero.split .btns{justify-content:flex-start}
-.hero-shot{margin:0;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:var(--surface)}
-.hero-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
-.hero.split + .honor{margin-top:0;padding:40px 0;border-top:1px solid var(--line)}
-@media(max-width:1200px){.hero.split .wrap{gap:48px}.hero.split h1{font-size:44px}}
+/* hero · horizon (首页 11-23 起用这版; 上面 .hero.photo 是之前字压在照片上的那版, 留着备用): 大 hero, 字居中, 底部一条自己画的地平线 (assets/hero-horizon.svg, 出图脚本在 源素材/hero-art/) */
+.hero.horizon{padding:112px 0 420px}
+.hero.horizon h1{margin-top:0}
+.hero-art{position:absolute;left:0;right:0;bottom:0;height:460px;z-index:0;pointer-events:none;background:url(hero-horizon.svg) 50% 100%/2800px 460px no-repeat;
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero.horizon + .honor{margin-top:-104px;padding-bottom:48px}
 .stars{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
   background-image:
     radial-gradient(1px 1px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 27% 68%,#fff,transparent),
@@ -366,11 +362,7 @@ footer a:hover{color:#fff}
   .hero{padding:100px 0 160px}
   .hero.photo{padding:110px 0 130px}
   .hero.photo .bg{object-position:80% 40%}
-  .hero.split{padding:56px 0 64px}
-  .hero.split .wrap{grid-template-columns:1fr;gap:40px}
-  .hero.split h1{font-size:44px}
-  .hero-shot{aspect-ratio:3/2}
-  .hero-shot img{object-position:85% 35%}
+  .hero.horizon{padding:88px 0 410px}
   .road{grid-template-columns:1fr}
   .orbit-art{width:640px;height:640px}
   .orbit-art .ring.r2,.orbit-art .sat.s2{inset:80px}
@@ -387,9 +379,9 @@ footer a:hover{color:#fff}
   .g4,.g3,.g2,.stats.s3,footer .cols,.bento,.start{grid-template-columns:1fr}
   .tile,.tile.w3,.tile.wide-m{grid-column:1/-1}
   h1,.hero h1{font-size:38px}
-  .hero.split{padding:40px 0 48px}
-  .hero.split h1{font-size:36px}
-  .hero.split + .honor{padding:28px 0}
+  .hero.horizon{padding:64px 0 316px}
+  .hero-art{height:345px;background-size:2100px 345px}
+  .hero.horizon + .honor{margin-top:-85px;padding-bottom:40px}
   /* 手机页头: 一行 (logo + 联系销售 + 语言 + 菜单按钮), 导航收进菜单, 点按钮往下展开 */
   .nav{height:56px;padding:0 16px;row-gap:0}
   .nav .actions{gap:6px}
