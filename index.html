@@ -33,7 +33,7 @@
 </header>
 
 <!-- ============ hero ============ -->
-<!-- 11-24: 大 hero, 字居中; 背景 = 用 logo 图形做的 (assets/hero-h.svg: 很大的 Hitch Interactive logo 外轮廓从底部升起来, 只露上半截, 轮廓发光, 里面一圈圈缩小的同形轮廓); 文案和按钮没动 -->
+<!-- 11-24: 大 hero, 字居中; 背景 = 用 logo 图形做的 (assets/hero-h.svg: 很大的 Hitch Interactive logo 外轮廓从底部升起来, 只露上半截, 轮廓发光, 里面一圈圈缩小的同形轮廓); 11-24 厂长定: 第一个按钮从「进入机器人超市」换成 Explore on GitHub -->
 <div class="hero brand">
   <div class="hero-art" aria-hidden="true"></div>
   <div class="wrap">
@@ -41,7 +41,7 @@
     <p class="sub" data-zh="Hitch Interactive 是开源平台，物理 AI 技能在这里被排名、学习并获得信任。我们的锦标赛汇聚创新者；我们为他们提供开源模型、排行榜和参考设计，在硅谷训练，部署全球。">Hitch Interactive is the open-source platform where physical AI skills are ranked, learned, and trusted.
     Our championships bring in the innovators; we equip them with open models, leaderboards, and reference designs trained in Silicon Valley and deployed worldwide.</p>
     <div class="btns">
-      <a class="btn primary" href="superstore.html" data-zh="进入机器人超市">Browse the Superstore</a>
+      <a class="btn primary" href="https://github.com/hitchopen" target="_blank" rel="noopener" data-zh="进入开源社区 ↗">Explore on GitHub ↗</a>
       <a class="btn ghost" href="https://hitchopen.ai" target="_blank" rel="noopener" data-zh="Hitch Open 世界AI锦标赛 ↗">Hitch Open Championships ↗</a>
     </div>
   </div>
@@ -59,6 +59,54 @@
     </a>
   </div>
 </div>
+
+<!-- ============ platform (bento) ============ -->
+<!-- 11-24 厂长定: 把 redesign-a-dark 首页的平台板块搬过来放 hero 下面, 只留上面三张 (开源技术栈 / 数据集 / 竞技场), 机器人 (超市) 和学院两张不要; 句子里的破折号换成冒号 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-zh="平台">The platform</div>
+        <h2 data-zh="一个平台<br>覆盖物理 AI 全链路">One platform<br>The whole physical AI loop</h2>
+      </div>
+      <p class="lead" style="max-width:420px" data-zh="从代码到数据、从竞技场到真机：像 Hugging Face 之于语言模型，Hitch 之于会动的 AI。">From code to data, from arena to real hardware: what Hugging Face is to language models, Hitch is to AI that moves.</p>
+    </div>
+
+    <div class="bento">
+      <!-- open-source stack: real repos from github.com/hitchopen (星标数 11-24 核对过) -->
+      <a class="tile" href="https://github.com/hitchopen" target="_blank" rel="noopener">
+        <div class="hub">
+          <div class="hub-row"><span class="av" style="background:#8EA2FF">H</span><span class="nm">hitchopen/HOPE</span><span class="meta">★ 56</span></div>
+          <div class="hub-row"><span class="av" style="background:#4ADE80">S</span><span class="nm">hitchopen/Hitch_Sensor_Dome</span><span class="meta">perception</span></div>
+          <div class="hub-row"><span class="av" style="background:#F5B544">A</span><span class="nm">hitchopen/build_AWSIM_map</span><span class="meta">ROS 2</span></div>
+          <div class="hub-row"><span class="av" style="background:#F472B6">L</span><span class="nm">hitchopen/HamoLLM</span><span class="meta">LLM</span></div>
+        </div>
+        <div class="tile-foot">
+          <div><h3 data-zh="开源技术栈">Open stack</h3><p data-zh="感知、规划与全身控制，开源可复现。">Perception, planning and whole-body control, open and reproducible.</p></div>
+          <span class="go">→</span>
+        </div>
+      </a>
+
+      <a class="tile" href="https://finance.yahoo.com/technology/ai/articles/joyx-hitch-interactive-form-strategic-000900581.html" target="_blank" rel="noopener">
+        <span class="status soon" data-zh="抢先体验">Early access</span>
+        <div class="tile-media"><img src="assets/photo-joyx.jpg" alt="JOYX × Hitch Interactive real-world robot data" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><h3 data-zh="数据集">Datasets</h3><p data-zh="与 JOYX 共建度量级真实世界训练数据。">Metric-accurate, real-to-real robot training data, with JOYX.</p></div>
+          <span class="go">→</span>
+        </div>
+      </a>
+
+      <a class="tile wide-m" href="https://hitchopen.ai" target="_blank" rel="noopener">
+        <span class="status" data-zh="进行中">Live</span>
+        <div class="tile-media"><img src="assets/photo-hope-whrg-final.jpg" alt="HOPE humanoid ping-pong final at the World Humanoid Robot Games" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><h3 data-zh="竞技场">Arenas</h3><p data-zh="HOPE 人形机器人挑战赛与天门山 AI 竞速：真实世界的基准测试。">HOPE Humanoid Challenge and Tianmen AI racing: benchmarks in the real world.</p></div>
+          <span class="go">→</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- ============ trust: numbers + media + universities ============ -->
 <section class="band-sky">
