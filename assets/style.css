@@ -142,7 +142,6 @@ details ol{margin:10px 0 0 22px}
 .comp h3{font-size:24px;font-weight:500;line-height:1.25;letter-spacing:-.01em;margin-bottom:10px}
 .comp p{color:var(--muted);font-size:15px;margin-bottom:26px}
 .comp .btn{margin-top:auto}
-.comp:hover .btn.ghost{background:#fff;color:#0A0A0A}
 @media(max-width:720px){.comps{grid-template-columns:1fr}}
 .strip .strip-logo{display:flex;align-items:center;justify-content:center;flex:0 0 260px;height:60px}
 .strip .strip-logo img{display:block;width:100%;height:auto}
