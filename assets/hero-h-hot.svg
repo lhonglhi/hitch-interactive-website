@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2800 530" width="2800" height="530" fill="none">
+<defs>
+<path id="h" d="M197.379 50.1285C185.183 50.1296 173.424 54.6746 164.398 62.8767C155.372 71.0788 149.725 82.3496 148.56 94.49C148.502 95.5966 148.011 96.6357 147.193 97.3827C146.374 98.1297 145.294 98.5243 144.187 98.481C143.08 98.4378 142.034 97.9603 141.276 97.1517C140.519 96.3431 140.11 95.2684 140.139 94.1607V70.2772V70.0695C140.139 51.4859 132.756 33.6636 119.616 20.523C106.475 7.3824 88.6531 0 70.0695 0C51.486 0 33.6632 7.3824 20.5227 20.523C7.38216 33.6636 0 51.4859 0 70.0695C0.00698231 70.1385 0.00698231 70.2082 0 70.2772V210.402C0.427237 226.508 6.99703 241.842 18.3632 253.262C29.7293 264.682 45.0315 271.323 61.1358 271.826C77.24 272.329 92.9273 266.656 104.984 255.968C117.041 245.279 124.555 230.386 125.986 214.337C126.05 213.265 126.521 212.259 127.303 211.523C128.085 210.787 129.119 210.379 130.193 210.38H130.322C131.396 210.379 132.43 210.787 133.212 211.523C133.994 212.259 134.465 213.265 134.529 214.337C135.514 228.85 142.103 242.41 152.904 252.153C163.705 261.896 177.871 267.057 192.407 266.546C206.944 266.035 220.713 259.892 230.803 249.415C240.893 238.938 246.513 224.948 246.477 210.402V98.3679C246.279 85.4868 241.016 73.2018 231.827 64.1731C222.638 55.1444 210.261 50.0987 197.379 50.1285Z" vector-effect="non-scaling-stroke"/>
+<clipPath id="in"><use href="#h" transform="translate(1030.4 150) scale(3.0)"/></clipPath>
+<filter id="b1" filterUnits="userSpaceOnUse" x="0" y="0" width="2800" height="530"><feGaussianBlur stdDeviation="46"/></filter>
+<filter id="b2" filterUnits="userSpaceOnUse" x="0" y="0" width="2800" height="530"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="b3" filterUnits="userSpaceOnUse" x="0" y="0" width="2800" height="530"><feGaussianBlur stdDeviation="30"/></filter>
+<linearGradient id="fill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="150" y2="530"><stop offset="0" stop-color="#FF6400" stop-opacity="0.34"/><stop offset="1" stop-color="#FF6400" stop-opacity="0"/></linearGradient>
+</defs>
+<g filter="url(#b1)"><use href="#h" transform="translate(1030.4 150) scale(3.0)" stroke="#FF6400" stroke-opacity="0.6" stroke-width="70"/></g>
+<g filter="url(#b2)"><use href="#h" transform="translate(1030.4 150) scale(3.0)" stroke="#FF6400" stroke-opacity="0.95" stroke-width="10"/></g>
+<use href="#h" transform="translate(1030.4 150) scale(3.0)" fill="#0A0A0A"/>
+<use href="#h" transform="translate(1030.4 150) scale(3.0)" fill="url(#fill)"/>
+<g clip-path="url(#in)"><g filter="url(#b3)"><use href="#h" transform="translate(1030.4 150) scale(3.0)" stroke="#FF6400" stroke-opacity="0.5" stroke-width="60"/></g></g>
+<use href="#h" transform="translate(1082.14 216.36) scale(2.58)" stroke="#fff" stroke-opacity="0.631" stroke-width="1"/>
+<use href="#h" transform="translate(1126.64 273.43) scale(2.22)" stroke="#fff" stroke-opacity="0.472" stroke-width="1"/>
+<use href="#h" transform="translate(1164.91 322.51) scale(1.91)" stroke="#fff" stroke-opacity="0.325" stroke-width="1"/>
+<use href="#h" transform="translate(1197.83 364.72) scale(1.64)" stroke="#fff" stroke-opacity="0.192" stroke-width="1"/>
+<use href="#h" transform="translate(1226.13 401.02) scale(1.41)" stroke="#fff" stroke-opacity="0.078" stroke-width="1"/>
+<use href="#h" transform="translate(1030.4 150) scale(3.0)" stroke="#FFB27A" stroke-opacity="1" stroke-width="1.5"/>
+</svg>

@@ -6,7 +6,7 @@
 <title>Hitch Interactive — A Hitchhiker's Guide to Embodied AI</title>
 <meta name="description" content="Hitch Interactive is the Physical-AI hub: competitions, learning, the robotics superstore, and embodied-AI services.">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="assets/style.css?v=20261124f">
+<link rel="stylesheet" href="assets/style.css?v=20261124g">
 <link rel="icon" href="assets/favicon.svg">
 <script src="assets/i18n.js?v=20261120zh"></script>
 <script src="assets/inquiry.js?v=20261120zh"></script>
@@ -35,7 +35,7 @@
 <!-- ============ hero ============ -->
 <!-- 11-24: 大 hero, 字居中; 背景 = 用 logo 图形做的 (assets/hero-h.svg: 很大的 Hitch Interactive logo 外轮廓从底部升起来, 只露上半截, 轮廓发光, 里面一圈圈缩小的同形轮廓); 11-24 厂长定: 第一个按钮从「进入机器人超市」换成 Explore on GitHub -->
 <div class="hero brand">
-  <div class="hero-art" aria-hidden="true"></div>
+  <div class="hero-art" aria-hidden="true"><div class="hero-art-hot"></div></div>
   <div class="wrap">
     <h1 data-zh="<span class='nb'>让物理 AI 从</span> <span class='nb'>AlphaGo 时刻</span><span class='nb'>走向全球部署</span>">Mature physical AI from AlphaGo moments to global deployment</h1>
     <p class="sub" data-zh="Hitch Interactive 是开源平台，物理 AI 技能在这里被排名、学习并获得信任。我们的锦标赛汇聚创新者；我们为他们提供开源模型、排行榜和参考设计，在硅谷训练，部署全球。">Hitch Interactive is the open-source platform where physical AI skills are ranked, learned, and trusted.
@@ -46,6 +46,30 @@
     </div>
   </div>
 </div>
+<script>
+/* hero 互动: 鼠标在 hero 里移动, logo 图形离鼠标最近的那一段亮起来 (样式见 style.css 的 .hero-art-hot)。自己写的, 不用任何库。
+   只在有鼠标的设备上跑; 触屏 / 系统设了「减少动态效果」不跑, 保持静态图 */
+(function () {
+  var hero = document.querySelector('.hero.brand'), hot = hero && hero.querySelector('.hero-art-hot');
+  if (!hot || !window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
+  function frame() {
+    x += (tx - x) * .16; y += (ty - y) * .16;          /* 光慢半拍跟上鼠标 */
+    hot.style.setProperty('--mx', x.toFixed(1) + 'px'); hot.style.setProperty('--my', y.toFixed(1) + 'px');
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > .4 ? requestAnimationFrame(frame) : 0;
+  }
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    var r = hot.getBoundingClientRect(), half = Math.min(r.width * .57, 400);   /* logo 图形的半宽 (桌面 370px) 再多一点 */
+    /* 光只落在图形上: 横向夹在图形左右之间, 竖向不高过圆顶 (鼠标在标题那里时, 亮的是它正下方的圆顶) */
+    tx = Math.max(r.width / 2 - half, Math.min(r.width / 2 + half, e.clientX - r.left));
+    ty = Math.max(r.height * .3, e.clientY - r.top);
+    if (!on) { on = true; x = tx; y = ty; hot.classList.add('on'); }
+    if (!raf) raf = requestAnimationFrame(frame);
+  });
+  hero.addEventListener('pointerleave', function () { on = false; hot.classList.remove('on'); });
+})();
+</script>
 
 <!-- ============ 进博会荣誉 (文字 / 链接 / 会徽同 hitchopen.ai 首页的荣誉条) ============ -->
 <div class="honor">

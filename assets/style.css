@@ -240,6 +240,12 @@ footer a:hover{color:#fff}
 .hero.brand h1{margin-top:0}
 .hero-art{position:absolute;left:0;right:0;bottom:0;height:530px;z-index:0;pointer-events:none;background:url(hero-h.svg) 50% 100%/2800px 530px no-repeat;
   -webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+/* hero 互动 (11-24 厂长定, 不用任何库): 鼠标在 hero 里移动, logo 图形离鼠标最近的那一段亮起来。
+   做法: .hero-art 里再叠一层更亮的同一张图 (hero-h-hot.svg, 同一个脚本出的, 只是光晕 / 线更亮), 用一个跟着鼠标走的圆形遮罩只露出一小块;
+   位置由 index.html 里 hero 下面那段脚本写进 --mx / --my。触屏、没有鼠标、系统设了「减少动态效果」时脚本不跑, 这层一直是透明的 = 原来的静态图 */
+.hero-art-hot{position:absolute;inset:0;background:url(hero-h-hot.svg);background-position:inherit;background-size:inherit;background-repeat:inherit;opacity:0;transition:opacity .6s ease;
+  -webkit-mask-image:radial-gradient(circle 360px at var(--mx,50%) var(--my,150px),#000 0,rgba(0,0,0,.55) 40%,transparent 100%);mask-image:radial-gradient(circle 360px at var(--mx,50%) var(--my,150px),#000 0,rgba(0,0,0,.55) 40%,transparent 100%)}
+.hero-art-hot.on{opacity:1}
 .hero.brand + .honor{margin-top:0;padding:40px 0;border-top:1px solid var(--line)}
 .stars{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
   background-image:
