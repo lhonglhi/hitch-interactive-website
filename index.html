@@ -4,13 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hitch Interactive — A Hitchhiker's Guide to Embodied AI</title>
-<meta name="description" content="Hitch Interactive — the Physical-AI hub: competitions, learning, the robotics superstore, and embodied-AI services.">
-<link rel="stylesheet" href="assets/style.css?v=20261124a">
+<meta name="description" content="Hitch Interactive is the Physical-AI hub: competitions, learning, the robotics superstore, and embodied-AI services.">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="stylesheet" href="assets/style.css?v=20261124g">
 <link rel="icon" href="assets/favicon.svg">
-<script src="assets/i18n.js?v=20260911a"></script>
-<script src="assets/inquiry.js?v=20260911a"></script>
+<script src="assets/i18n.js?v=20261120zh"></script>
+<script src="assets/inquiry.js?v=20261120zh"></script>
 </head>
 <body>
+<!-- 深色版首页: 内容 = main 首页 (2026-11-20 改好的那版), 样式 = 深色 (assets/style.css v3)。 -->
 
 <header>
   <div class="wrap nav">
@@ -25,35 +27,121 @@
     <div class="actions">
       <a class="cta" href="#" onclick="return openInquiry('general')" data-zh="联系销售">Contact Sales</a>
       <button id="langToggle" class="langbtn" onclick="toggleLang()">中文</button>
+      <button class="menubtn" type="button" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()"><i></i><i></i></button>
     </div>
   </div>
 </header>
 
-<div class="hero">
-  <img class="bg" src="assets/hero-expo-stage.jpg" alt="">
+<!-- ============ hero ============ -->
+<!-- 11-24: 大 hero, 字居中; 背景 = 用 logo 图形做的 (assets/hero-h.svg: 很大的 Hitch Interactive logo 外轮廓从底部升起来, 只露上半截, 轮廓发光, 里面一圈圈缩小的同形轮廓); 11-24 厂长定: 第一个按钮从「进入机器人超市」换成 Explore on GitHub -->
+<div class="hero brand">
+  <div class="hero-art" aria-hidden="true"><div class="hero-art-hot"></div></div>
   <div class="wrap">
-    <h1 data-zh="<span class='nb'>Hitch Open：</span><span class='nb'>让物理 <span class='r'>AI</span> 从</span> <span class='nb'>AlphaGo 时刻</span><span class='nb'>走向全球部署</span>">Hitch Open: Mature physical <span class="r">AI</span> from AlphaGo moments to global deployment</h1>
-    <p class="sub" data-zh="Hitch Open 是开源平台，物理 AI 技能在这里被排名、学习并获得信任。我们的锦标赛汇聚创新者；我们为他们提供开源模型、排行榜和参考设计——在硅谷训练，部署全球。">Hitch Open is the open-source platform where physical AI skills are ranked, learned, and trusted.
+    <h1 data-zh="<span class='nb'>让物理 AI 从</span> <span class='nb'>AlphaGo 时刻</span><span class='nb'>走向全球部署</span>">Mature physical AI from AlphaGo moments to global deployment</h1>
+    <p class="sub" data-zh="Hitch Interactive 是开源平台，物理 AI 技能在这里被排名、学习并获得信任。我们的锦标赛汇聚创新者；我们为他们提供开源模型、排行榜和参考设计，在硅谷训练，部署全球。">Hitch Interactive is the open-source platform where physical AI skills are ranked, learned, and trusted.
     Our championships bring in the innovators; we equip them with open models, leaderboards, and reference designs trained in Silicon Valley and deployed worldwide.</p>
     <div class="btns">
-      <a class="btn primary" href="superstore.html" data-zh="进入机器人超市">Browse the Superstore</a>
+      <a class="btn primary" href="https://github.com/hitchopen" target="_blank" rel="noopener" data-zh="进入开源社区 ↗">Explore on GitHub ↗</a>
       <a class="btn ghost" href="https://hitchopen.ai" target="_blank" rel="noopener" data-zh="Hitch Open 世界AI锦标赛 ↗">Hitch Open Championships ↗</a>
     </div>
   </div>
 </div>
+<script>
+/* hero 互动: 鼠标在 hero 里移动, logo 图形离鼠标最近的那一段亮起来 (样式见 style.css 的 .hero-art-hot)。自己写的, 不用任何库。
+   只在有鼠标的设备上跑; 触屏 / 系统设了「减少动态效果」不跑, 保持静态图 */
+(function () {
+  var hero = document.querySelector('.hero.brand'), hot = hero && hero.querySelector('.hero-art-hot');
+  if (!hot || !window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
+  function frame() {
+    x += (tx - x) * .16; y += (ty - y) * .16;          /* 光慢半拍跟上鼠标 */
+    hot.style.setProperty('--mx', x.toFixed(1) + 'px'); hot.style.setProperty('--my', y.toFixed(1) + 'px');
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > .4 ? requestAnimationFrame(frame) : 0;
+  }
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    var r = hot.getBoundingClientRect(), half = Math.min(r.width * .57, 400);   /* logo 图形的半宽 (桌面 370px) 再多一点 */
+    /* 光只落在图形上: 横向夹在图形左右之间, 竖向不高过圆顶 (鼠标在标题那里时, 亮的是它正下方的圆顶) */
+    tx = Math.max(r.width / 2 - half, Math.min(r.width / 2 + half, e.clientX - r.left));
+    ty = Math.max(r.height * .3, e.clientY - r.top);
+    if (!on) { on = true; x = tx; y = ty; hot.classList.add('on'); }
+    if (!raf) raf = requestAnimationFrame(frame);
+  });
+  hero.addEventListener('pointerleave', function () { on = false; hot.classList.remove('on'); });
+})();
+</script>
 
+<!-- ============ 进博会荣誉 (文字 / 链接 / 会徽同 hitchopen.ai 首页的荣誉条) ============ -->
+<div class="honor">
+  <div class="wrap">
+    <a class="honor-link" href="https://www.ciie.org/zbh/cn/2024/medium-item1/other/20261107/65762.html" target="_blank" rel="noopener">
+      <img src="assets/ciie-emblem.png" width="104" height="104" alt="China International Import Expo (CIIE)">
+      <span class="honor-text">
+        <span class="honor-eyebrow" data-zh="入选第九届中国国际进口博览会">Selected at the 9th China International Import Expo</span>
+        <span class="honor-title" data-zh="<em>十大</em>黑科技展品"><em>Top 10</em> Frontier-Tech Exhibits</span>
+      </span>
+    </a>
+  </div>
+</div>
+
+<!-- ============ platform (bento) ============ -->
+<!-- 11-24 厂长定: 把 redesign-a-dark 首页的平台板块搬过来放 hero 下面, 只留上面三张 (开源技术栈 / 数据集 / 竞技场; 竞技场同日改名排行榜, 图 = assets/tile-leaderboard.svg, 榜单: 四条放平的横条一条比一条短, 第一条亮 (不用 logo, 画法跟数据集那张统一; 厂长从三种里挑的), 出图 源素材/hero-art/make_rank_tile.py; 说明用 brand/README 官网一句话的前半句, 不自己编赛项名), 机器人 (超市) 和学院两张不要; 句子里的破折号换成冒号; 标题右边的导语、卡片左上角的状态标 (抢先体验 / 进行中) 去掉; 数据集的图 = assets/tile-datasets.svg (logo 外轮廓放平叠成一摞, 出图 源素材/hero-art/make_data_tile.py) -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow" data-zh="平台">The platform</div>
+        <h2 data-zh="一个平台<br>覆盖物理 AI 全链路">One platform<br>The whole physical AI loop</h2>
+      </div>
+    </div>
+
+    <div class="bento">
+      <!-- open-source stack: real repos from github.com/hitchopen (星标数 11-24 核对过); 11-24 厂长定: 每一行连到自己的仓库, 下面标题那块连到 github.com/hitchopen (所以这张卡是 div, 不是整张一个链接) -->
+      <div class="tile">
+        <div class="hub">
+          <a class="hub-row" href="https://github.com/hitchopen/HOPE" target="_blank" rel="noopener"><span class="av" style="background:#8EA2FF">H</span><span class="nm">hitchopen/HOPE</span><span class="meta">★ 56</span></a>
+          <a class="hub-row" href="https://github.com/hitchopen/Hitch_Sensor_Dome" target="_blank" rel="noopener"><span class="av" style="background:#4ADE80">S</span><span class="nm">hitchopen/Hitch_Sensor_Dome</span><span class="meta">perception</span></a>
+          <a class="hub-row" href="https://github.com/hitchopen/build_AWSIM_map" target="_blank" rel="noopener"><span class="av" style="background:#F5B544">A</span><span class="nm">hitchopen/build_AWSIM_map</span><span class="meta">ROS 2</span></a>
+          <a class="hub-row" href="https://github.com/hitchopen/HamoLLM" target="_blank" rel="noopener"><span class="av" style="background:#F472B6">L</span><span class="nm">hitchopen/HamoLLM</span><span class="meta">LLM</span></a>
+        </div>
+        <a class="tile-foot" href="https://github.com/hitchopen" target="_blank" rel="noopener">
+          <div><h3 data-zh="开源技术栈">Open stack</h3><p data-zh="感知、规划与全身控制，开源可复现。">Perception, planning and whole-body control, open and reproducible.</p></div>
+          <span class="go">→</span>
+        </a>
+      </div>
+
+      <a class="tile" href="https://www.myjoyx.com/" target="_blank" rel="noopener">
+        <div class="tile-media art"><img src="assets/tile-datasets.svg" alt="" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><h3 data-zh="数据集">Datasets</h3><p data-zh="与 JOYX 共建度量级真实世界训练数据。">Metric-accurate, real-to-real robot training data, with JOYX.</p></div>
+          <span class="go">→</span>
+        </div>
+      </a>
+
+      <a class="tile wide-m" href="https://hitchopen.ai" target="_blank" rel="noopener">
+        <div class="tile-media art"><img src="assets/tile-leaderboard.svg" alt="" loading="lazy"></div>
+        <div class="tile-foot">
+          <div><h3 data-zh="排行榜">Leaderboard</h3><p data-zh="以真实极限环境验证人工智能的感知与决策能力。">Testing AI perception, planning, and control in real-world extreme environments.</p></div>
+          <span class="go">→</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ trust: numbers + media + universities ============ -->
 <section class="band-sky">
   <div class="wrap">
     <h2 data-zh="赢得对 AI 的信任">Earning the Trust in AI</h2>
-    <div class="stats s6" style="margin-top:30px">
+    <div class="stats s5" style="margin-top:40px">
       <div class="stat"><b>1.6B+</b><span data-zh="触达消费者">consumers reached</span></div>
       <div class="stat"><b>60M+</b><span data-zh="视频播放量">video views</span></div>
       <div class="stat"><b>500K+</b><span data-zh="现场参与者">in-person participants</span></div>
       <div class="stat"><b>75+</b><span data-zh="WAIC 2026 媒体报道">media reports at WAIC 2026</span></div>
       <div class="stat"><b>11</b><span data-zh="合作高校">partner universities</span></div>
-      <div class="stat"><b>#1</b><span data-zh="世界冠军头衔">world championship title</span></div>
     </div>
-    <h3 class="band-label" data-zh="经核实的英文媒体报道">Verified English media coverage</h3>
+    <!-- 媒体 logo 是官方文件, 不改色, 放白底 -->
+    <h3 class="band-label" data-zh="媒体报道">Featured in</h3>
     <ul class="logo-tiles media-tiles">
       <li class="logo-tile" style="--h:34px"><img src="assets/logos/reuters.png" alt="Reuters"></li>
       <li class="logo-tile" style="--h:48px"><img src="assets/logos/ap.png" alt="AP"></li>
@@ -79,90 +167,107 @@
   </div>
 </section>
 
+<!-- ============ signed partnerships ============ -->
 <section id="partners">
   <div class="wrap">
-    <h2 data-zh="签约伙伴">Signed partnerships</h2>
-    <p class="lead" data-zh="Hitch Interactive 通过共享的物理 AI 平台，连接教育、机器人平台、训练数据与区域部署。">Hitch Interactive connects education, robot platforms, training data and regional deployment through a shared Physical AI platform.</p>
-    <!-- 伙伴 logo 都是官方文件, 不改色: 彩色的放白底, 只有白色版的 (江南模塑 / Chiltern) 放深底。JOYX 还没有官方 logo 文件, 先用文字 -->
+    <div class="sec-head">
+      <h2 data-zh="签约伙伴">Signed partnerships</h2>
+      <p class="lead" style="max-width:460px" data-zh="Hitch Interactive 通过共享的物理 AI 平台，连接教育、机器人平台、训练数据与区域部署。">Hitch Interactive connects education, robot platforms, training data and regional deployment through a shared Physical AI platform.</p>
+    </div>
+    <!-- 伙伴 logo 统一暗色底 (厂长 11-20 定): AGIBOT 用 hitchopen.ai 线上在用的白色版; GALBOT 11-24 厂长定用英文版 (只有 GALBOT 字样, 不带「银河通用机器人」), 白色: assets/logos/galbot-en-white.svg = brand/partners/Galbot Logo PNG SVG Vector.svg 里的字样原样取出、填白、裁掉空白 (处理前的原文件在 源素材/logos-src/); 7EDU / 港澳侨商协会 同 hitchopen.ai 首页在用的文件 (原色, 不改色); JOYX 还没有官方 logo 文件, 先用文字; AGILINK (AGIBOT 的灵巧手品牌, 厂长 11-24 加) = brand/partners/agilink logo.svg 原文件 (本来就是白色) -->
     <div class="ptrack">
       <h3 data-zh="教育与人才">Education &amp; talent</h3>
       <div class="logo-tiles">
-        <div class="logo-tile" style="--h:64px"><img src="assets/logos/gysh.png" alt="GYSH"></div>
-        <div class="logo-tile" style="--h:64px"><img src="assets/logos/haohao.png" alt="好好少年 NexGen Sparks"></div>
-        <div class="logo-tile" style="--h:34px"><img src="assets/logos/primebot.png" alt="PRIMEBOT"></div>
+        <div class="logo-tile on-dark" style="--h:64px"><img src="assets/logos/gysh.png" alt="GYSH"></div>
+        <div class="logo-tile on-dark" style="--h:56px"><img src="assets/logos/7edu.png" alt="7EDU Impact Academy"></div>
+        <div class="logo-tile on-dark" style="--h:48px"><img src="assets/logos/hkmoca.png" alt="港澳侨商协会 Hong Kong &amp; Macau Overseas Chinese Association"></div>
       </div>
     </div>
     <div class="ptrack">
       <h3 data-zh="机器人平台与制造">Robot platforms &amp; manufacturing</h3>
       <div class="logo-tiles">
-        <div class="logo-tile" style="--h:38px"><img src="assets/logos/galbot.png" alt="GALBOT"></div>
-        <div class="logo-tile" style="--h:52px"><img src="assets/logos/agibot.png" alt="AGIBOT"></div>
-        <div class="logo-tile on-dark" style="--h:40px"><img src="assets/logos/jiangnan.png" alt="Jiangnan Mould &amp; Plastic"></div>
+        <div class="logo-tile on-dark" style="--h:36px"><img src="assets/logos/agibot-white.svg" alt="AGIBOT"></div>
+        <div class="logo-tile on-dark" style="--h:16px"><img src="assets/logos/galbot-en-white.svg" alt="GALBOT"></div>
+        <div class="logo-tile on-dark" style="--h:42px"><img src="assets/logos/agilink-white.svg" alt="AGILINK"></div>
       </div>
     </div>
     <div class="ptrack">
       <h3 data-zh="数据与全球拓展">Data &amp; global expansion</h3>
       <div class="logo-tiles">
-        <div class="logo-tile"><span class="name">JOYX</span></div>
-        <div class="logo-tile" style="--h:24px"><img src="assets/logos/chingmu.png" alt="CHINGMU"></div>
+        <div class="logo-tile on-dark"><span class="name">JOYX</span></div>
+        <div class="logo-tile on-dark" style="--h:24px"><img src="assets/logos/chingmu.png" alt="CHINGMU"></div>
         <div class="logo-tile on-dark" style="--h:64px"><img src="assets/logos/chiltern.png" alt="Chiltern Street Capital"></div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============ news ============ -->
 <section class="band-cream">
   <div class="wrap news-wrap">
-    <h2 data-zh="公司要闻">Latest Highlights</h2>
-    <p class="lead" data-zh="来自 Hitch Open 世界AI锦标赛与 Hitch Interactive 的重大动态。左右滑动查看。">Major recent milestones from Hitch Open and Hitch Interactive. Swipe to browse.</p>
+    <div class="news-head">
+      <div>
+        <h2 data-zh="公司要闻">Latest Highlights</h2>
+      </div>
+      <div class="news-nav"><button id="newsPrev" aria-label="Previous">‹</button><button id="newsNext" aria-label="Next">›</button></div>
+    </div>
     <div class="news-track" id="newsTrack">
       <article class="news-card">
-        <img src="assets/photo-joyx.jpg" alt="JOYX and Hitch Interactive strategic partnership — real-world data, real-world robots">
+        <img src="assets/photo-ciie-cgtn.jpg" alt="Two humanoid robots playing table tennis on a Hitch Open table at the 9th China International Import Expo">
+        <div class="body">
+          <div class="date" data-zh="2026年11月5日 · 上海进博会">November 5, 2026 · CIIE, Shanghai</div>
+          <h3 data-zh="CGTN：进博会上两台人形机器人自主对打乒乓球，无人操控">CGTN: Two Humanoid Robots Play Table Tennis at CIIE with No Human Control</h3>
+          <p data-zh="第九届中国国际进口博览会上，两台全尺寸人形机器人同台对打，靠 AI 自主感知、预判并回应每一拍。CGTN 报道称，这场演示来自专注物理 AI 的全球开源平台 Hitch Open。">At the 9th China International Import Expo, two full-sized humanoid robots went head-to-head, perceiving, predicting and reacting to every shot through AI decision-making. CGTN reported the demonstration as part of Hitch Open, a global open-source platform focused on physical AI.</p>
+          <a href="https://news.cgtn.com/news/2026-11-05/No-humans-and-no-remote-control-just-two-robots-playing-table-tennis--1ROPL5peGk0/p.html" target="_blank" rel="noopener" data-zh="阅读全文 ↗">Read more ↗</a>
+        </div>
+      </article>
+      <article class="news-card">
+        <img src="assets/photo-joyx.jpg" alt="JOYX and Hitch Interactive strategic partnership: real-world data, real-world robots" loading="lazy">
         <div class="body">
           <div class="date" data-zh="2026年9月11日 · 加州帕洛阿托">September 11, 2026 · Palo Alto, Calif.</div>
           <h3 data-zh="JOYX 与 Hitch Interactive 战略合作，共建「真实到真实」数据层">JOYX and Hitch Interactive Partner on Physical AI's Real-to-Real Data Layer</h3>
-          <p data-zh="JOYX 出数据——可直接用于具身训练的度量级真实数据；Hitch Interactive 出机器人——Hitch Open 平台、标准化接口与真实作业场景。初期聚焦垂直场景的可落地能力包。">JOYX brings verified, metric-accurate robot training data; Hitch Interactive brings its Hitch Open platform, standardized robot interfaces and real-world environments — starting with deployable capability packages for specific verticals.</p>
+          <p data-zh="JOYX 出数据：可直接用于具身训练的度量级真实数据；Hitch Interactive 出机器人：Hitch Open 平台、标准化接口与真实作业场景。初期聚焦垂直场景的可落地能力包。">JOYX brings verified, metric-accurate robot training data; Hitch Interactive brings its Hitch Open platform, standardized robot interfaces and real-world environments, starting with deployable capability packages for specific verticals.</p>
           <a href="https://finance.yahoo.com/technology/ai/articles/joyx-hitch-interactive-form-strategic-000900581.html" target="_blank" rel="noopener" data-zh="阅读全文 ↗">Read more ↗</a>
         </div>
       </article>
       <article class="news-card">
-        <img src="assets/photo-hope-whrg-final.jpg" alt="PKU–BAAI joint team celebrating the HOPE AI ping-pong title at the 2nd World Humanoid Robot Games">
+        <img src="assets/photo-hope-whrg-final.jpg" alt="PKU–BAAI joint team celebrating the HOPE AI ping-pong title at the 2nd World Humanoid Robot Games" loading="lazy">
         <div class="body">
           <div class="date" data-zh="2026年8月25日 · 北京「冰丝带」">August 25, 2026 · Ice Ribbon, Beijing</div>
-          <h3 data-zh="北大—智源联合战队夺得 HOPE AI 自主决策乒乓赛冠军">PKU–BAAI Wins HOPE AI Ping-Pong at the World Humanoid Robot Games</h3>
-          <p data-zh="全球首个人形机器人自主决策乒乓 AI 比赛：12 支战队同台，统一使用智元远征 A3，禁遥操作与云端大脑。决赛 2:0 胜香港大学 SMASH 战队。">The world's first autonomous humanoid ping-pong AI competition — 12 teams on identical AgiBot A3 robots, no teleoperation, no cloud brains. PKU–BAAI beat HKU's SMASH 2–0 in the final.</p>
+          <h3 data-zh="北大—智源联合战队夺得 Hitch Open AI 自主决策乒乓挑战赛冠军">PKU–BAAI Wins the HOPE AI Challenge at the World Humanoid Robot Games</h3>
+          <p data-zh="全球首个人形机器人自主决策乒乓 AI 比赛：12 支战队同台，统一使用智元远征 A3，禁遥操作与云端大脑。决赛 2:0 胜香港大学 SMASH 战队。">The world's first autonomous humanoid ping-pong AI competition: 12 teams on identical AgiBot A3 robots, no teleoperation, no cloud brains. PKU–BAAI beat HKU's SMASH 2–0 in the final.</p>
           <a href="https://www.news.cn/digital/20260827/b5a408695d6140f7b2829d1de3455600/c.html" target="_blank" rel="noopener" data-zh="阅读全文 ↗">Read more ↗</a>
         </div>
       </article>
       <article class="news-card">
-        <img src="assets/photo-hope-waic.jpg" alt="HOPE AI ping-pong human vs robot demo at WAIC 2026">
+        <img src="assets/photo-hope-waic.jpg" alt="HOPE AI ping-pong human vs robot demo at WAIC 2026" loading="lazy">
         <div class="body">
           <div class="date" data-zh="2026年7月20日 · WAIC 上海">July 20, 2026 · WAIC Shanghai</div>
-          <h3 data-zh="HOPE AI 自主决策乒乓挑战赛携智元远征 A3 亮相 WAIC 2026">HOPE AI Ping-Pong Challenge Debuts at WAIC 2026 on AgiBot's A3</h3>
-          <p data-zh="伯克利战队与北大—智源联合战队同台，在远征 A3 人形机器人上与人类选手无遥控、无脚本、无干预实时对抗；8月 HOPE 将作为正式项目登陆第二届世界人形机器人运动会。">Berkeley and PKU–BAAI teams ran their algorithms on the A3 humanoid against human players — no teleoperation, no scripts, no intervention — previewing HOPE's official event at the 2nd World Humanoid Robot Games this August.</p>
+          <h3 data-zh="Hitch Open AI 自主决策乒乓挑战赛携智元远征 A3 亮相 WAIC 2026">HOPE AI Challenge Debuts at WAIC 2026 on AgiBot's A3</h3>
+          <p data-zh="伯克利战队与北大—智源联合战队同台，在远征 A3 人形机器人上与人类选手无遥控、无脚本、无干预实时对抗；8月 HOPE 将作为正式项目登陆第二届世界人形机器人运动会。">Berkeley and PKU–BAAI teams ran their algorithms on the A3 humanoid against human players with no teleoperation, no scripts and no intervention, previewing HOPE's official event at the 2nd World Humanoid Robot Games this August.</p>
           <a href="https://hitchopen.ai" target="_blank" rel="noopener" data-zh="阅读全文 ↗">Read more ↗</a>
         </div>
       </article>
       <article class="news-card">
-        <img src="assets/photo-caohejing.jpg" alt="Caohejing–Hitch Open Physical Intelligence Joint Innovation Center launch at WAIC 2026">
+        <img src="assets/photo-caohejing.jpg" alt="Caohejing–Hitch Open Physical Intelligence Joint Innovation Center launch at WAIC 2026" loading="lazy">
         <div class="body">
           <div class="date" data-zh="2026年7月19日 · WAIC 上海">July 19, 2026 · WAIC Shanghai</div>
           <h3 data-zh="漕河泾开发区—Hitch Open 物理智能联合创新中心正式发布">Caohejing–Hitch Open Physical Intelligence Joint Innovation Center Launches at WAIC</h3>
-          <p data-zh="漕河泾开发区、上海市人形机器人创新孵化器与 Hitch Open 三方共建 AI 自主决策科研基地——全球首个面向人形机器人团队的创新协作空间，也是 Hitch Open 在中国设立的首个常设科研空间。">Founded with Caohejing Hi-Tech Park and the Shanghai Humanoid Robot Innovation Incubator — the world's first robotics co-working space for humanoid teams, and Hitch Open's first permanent research base in China.</p>
+          <p data-zh="漕河泾开发区、上海市人形机器人创新孵化器与 Hitch Open 三方共建 AI 自主决策科研基地，这是全球首个面向人形机器人团队的创新协作空间，也是 Hitch Open 在中国设立的首个常设科研空间。">Founded with Caohejing Hi-Tech Park and the Shanghai Humanoid Robot Innovation Incubator, it is the world's first robotics co-working space for humanoid teams and Hitch Open's first permanent research base in China.</p>
           <a href="https://hitchopen.ai" target="_blank" rel="noopener" data-zh="阅读全文 ↗">Read more ↗</a>
         </div>
       </article>
       <article class="news-card">
-        <img src="assets/photo-hope.jpg" alt="HOPE AI Challenge">
+        <img src="assets/photo-hope.jpg" alt="HOPE AI Challenge" loading="lazy">
         <div class="body">
           <div class="date" data-zh="2026年6月 · 北京">June 2026 · Beijing</div>
-          <h3 data-zh="HOPE 乒乓具身智能挑战赛入选第二届世界人形机器人运动会正式比赛项目">HOPE AI Challenge Joins the 2nd World Humanoid Robot Games as an Official Competition</h3>
-          <p data-zh="由北京市人民政府等联合主办、北奥集团（2008 与 2022 奥运会运营团队）联合运营，2026年8月在国家速滑馆「冰丝带」开赛。">Co-hosted with the People's Government of Beijing and operated with Beiao Group — the team behind the 2008 &amp; 2022 Olympics — debuting August 2026 at the Ice Ribbon.</p>
+          <h3 data-zh="Hitch Open AI 自主决策乒乓挑战赛入选第二届世界人形机器人运动会正式比赛项目">HOPE AI Challenge Joins the 2nd World Humanoid Robot Games as an Official Competition</h3>
+          <p data-zh="由北京市人民政府等联合主办、北奥集团（2008 与 2022 奥运会运营团队）联合运营，2026年8月在国家速滑馆「冰丝带」开赛。">Co-hosted with the People's Government of Beijing and operated with Beiao Group (the team behind the 2008 &amp; 2022 Olympics), debuting August 2026 at the Ice Ribbon.</p>
           <a href="https://hitchopen.ai" target="_blank" rel="noopener" data-zh="阅读全文 ↗">Read more ↗</a>
         </div>
       </article>
       <article class="news-card">
-        <img src="assets/photo-record.png" alt="Tianmen Mountain AI record">
+        <img src="assets/photo-record.png" alt="Tianmen Mountain AI record" loading="lazy">
         <div class="body">
           <div class="date" data-zh="2025 · 张家界天门山">2025 · Tianmen Mountain</div>
           <h3 data-zh="首届 Hitch Open 世界AI锦标赛：10亿+ 触达，AI 车队刷新天门山纪录">First Hitch Open World AI Championships: 1B+ Reach and a New AI Record on the 99 Bends</h3>
@@ -171,7 +276,7 @@
         </div>
       </article>
       <article class="news-card">
-        <img src="assets/photo-ces.jpg" alt="CES 2025 Indy Autonomous Challenge">
+        <img src="assets/photo-ces.jpg" alt="CES 2025 Indy Autonomous Challenge" loading="lazy">
         <div class="body">
           <div class="date" data-zh="2025年1月 · 拉斯维加斯 CES">Jan 2025 · CES Las Vegas</div>
           <h3 data-zh="伯克利 ROAR 战队夺得印地自动驾驶挑战赛全球总冠军">Berkeley ROAR Wins the Indy Autonomous Challenge World Title</h3>
@@ -183,32 +288,37 @@
   </div>
 </section>
 
+<!-- ============ the two competitions ============ -->
 <section class="band-black">
   <div class="wrap">
-    <!-- 两个赛项各自成条，各自的按钮进各自的页面。
-         logo 用深色底专用版(品牌红 + 白字)：原 hitchopen.png 是浅底版、通体品牌红，
-         在 .strip 的 #161B22 上对比度仅 3.6:1，几乎看不见 -->
-    <div class="strips">
-    <div class="strip">
-      <a class="strip-logo" href="https://hitchopen.ai/racing.html" target="_blank" rel="noopener">
-        <img src="assets/hitchopen-racing-white.svg" alt="Hitch Open 世界 AI 竞速锦标赛">
-      </a>
-      <p data-zh="<b>Hitch Open 世界AI竞速锦标赛</b>——大自然的物理智能竞技场。L4–L5 全自动驾驶挑战天门山九十九道弯，AI 首次在真实世界完成“感知—决策—执行”完整闭环。"><b>Hitch Open World AI Racing Championships</b> — nature's arena for physical AI.
-      Fully autonomous L4–L5 racing on Tianmen Mountain's 99 bends, where AI first closed the perception–decision–action loop in the real world.</p>
-      <a class="btn ghost" href="https://hitchopen.ai/racing.html" target="_blank" rel="noopener" data-zh="进入竞技场 ↗">Enter the arena ↗</a>
-    </div>
+    <!-- 两个赛项各自成条, 各自的按钮进各自的页面。logo 11-24 厂长定: 老板不要带中文字的, 换成 brand/hitchopen/ 里的官方原文件 (Hitch Open 字标 / HOPE 字标); 两个颜色统一成品牌红 #CD202B (厂长定): HOPE 原文件就是红的, Hitch Open 是白色原文件只把填色改成品牌红 (assets/hitchopen-red.svg, 路径没动); 之前带中文的 hitchopen-racing-white.svg / hope-white.svg 还在 assets 里 -->
+    <!-- 11-24 厂长: 老板不喜欢「进入竞技场」这个说法, 赛项这块要 exciting 一点。两条细横条 (.strip) 换成两张并排的大照片卡 (.comp): 上面一张比赛照片, 下面 logo / 赛事名 (从正文里提出来当标题) / 一段话 / 按钮, 整张卡一个链接进各自的页面; 按钮改叫「了解赛事」。
+         照片 1600×1000: comp-racing.jpg = hitchopen.ai 首页那张天门洞下的赛车追拍, comp-hope.jpg = 进博会机器人对打击球 (怎么裁的见 源素材/comp-photos/make_comp_photos.py) -->
+    <div class="comps">
+    <a class="comp" href="https://hitchopen.ai/racing.html" target="_blank" rel="noopener">
+      <div class="comp-media"><img src="assets/comp-racing.jpg" alt="An autonomous race car at speed below Tianmen Cave on Tianmen Mountain" loading="lazy"></div>
+      <div class="comp-body">
+        <div class="comp-logo"><img class="tall" src="assets/hitchopen-red.svg" alt="Hitch Open"></div>
+        <h3 data-zh="Hitch Open <span class='nb'>世界AI</span><span class='nb'>竞速锦标赛</span>">Hitch Open World AI Racing Championships</h3>
+        <p data-zh="大自然的物理智能竞技场。L4–L5 全自动驾驶挑战天门山九十九道弯，AI 首次在真实世界完成“感知、决策、执行”完整闭环。">Nature's arena for physical AI. Fully autonomous L4–L5 racing on Tianmen Mountain's 99 bends, where AI first closed the perception–decision–action loop in the real world.</p>
+        <span class="btn ghost" data-zh="了解赛事 ↗">Explore the race ↗</span>
+      </div>
+    </a>
 
-    <div class="strip">
-      <a class="strip-logo" href="https://hitchopen.ai/hope.html" target="_blank" rel="noopener">
-        <img src="assets/hope-white.svg" alt="HOPE — Hitch Open AI 自主决策乒乓挑战赛">
-      </a>
-      <p data-zh="<b>HOPE 人形机器人挑战赛</b>——人形机器人无遥控、无脚本、无干预，自主完成“感知—预测—规划—击球”闭环。2026 年 8 月作为正式比赛项目登陆北京第二届世界人形机器人运动会。"><b>HOPE Humanoid Challenge</b> — humanoid robots close the perceive–predict–plan–strike loop with no remote control, no scripts, no intervention.
-      An official competition of the 2nd World Humanoid Robot Games in Beijing, August 2026.</p>
-      <a class="btn ghost" href="https://hitchopen.ai/hope.html" target="_blank" rel="noopener" data-zh="进入竞技场 ↗">Enter the arena ↗</a>
-    </div>
+    <a class="comp" href="https://hitchopen.ai/hope.html" target="_blank" rel="noopener">
+      <div class="comp-media"><img src="assets/comp-hope.jpg" alt="A humanoid robot in a Hitch Open jersey returning a ball in an AI ping-pong rally" loading="lazy"></div>
+      <div class="comp-body">
+        <div class="comp-logo"><img class="word" src="assets/hope-red.svg" alt="HOPE"></div>
+        <h3 data-zh="Hitch Open AI <span class='nb'>自主决策</span><span class='nb'>乒乓挑战赛</span>">HOPE AI Challenge</h3>
+        <p data-zh="人形机器人无遥控、无脚本、无干预，自主完成“感知、预测、规划、击球”闭环。2026 年 8 月作为正式比赛项目登陆北京第二届世界人形机器人运动会。">Humanoid robots close the perceive–predict–plan–strike loop with no remote control, no scripts, no intervention. An official competition of the 2nd World Humanoid Robot Games in Beijing, August 2026.</p>
+        <span class="btn ghost" data-zh="了解赛事 ↗">Explore the challenge ↗</span>
+      </div>
+    </a>
     </div>
   </div>
 </section>
+
+<!-- 愿景板块 (太空算力, section.orbit) 11-24 厂长说先去掉 (老板暂时不放); 样式还在 style.css, 文案在 git 历史 b6c5045 里, 要放回来从那里拿 -->
 
 <footer>
   <div class="wrap">

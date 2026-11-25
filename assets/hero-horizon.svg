@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2800 460" width="2800" height="460" fill="none">
+<defs>
+<radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="1400" cy="2540" r="2540"><stop offset="0.94488" stop-color="#8EA2FF" stop-opacity=".34"/><stop offset="0.95827" stop-color="#8EA2FF" stop-opacity=".12"/><stop offset="1" stop-color="#8EA2FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="rimglow" gradientUnits="userSpaceOnUse" cx="1400" cy="2540" r="2416"><stop offset="0.99338" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="body" gradientUnits="userSpaceOnUse" cx="1400" cy="2540" r="2400"><stop offset="0.90833" stop-color="#0A0A0A"/><stop offset="0.98333" stop-color="#0E1018"/><stop offset="1" stop-color="#171B2B"/></radialGradient>
+<radialGradient id="gridfade" gradientUnits="userSpaceOnUse" cx="1400" cy="2540" r="2400"><stop offset="0.91667" stop-color="#fff" stop-opacity="0"/><stop offset="0.97500" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></radialGradient>
+<mask id="gm" maskUnits="userSpaceOnUse" x="0" y="0" width="2800" height="460"><circle cx="1400" cy="2540" r="2400" fill="url(#gridfade)"/></mask>
+<linearGradient id="sides" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="sm" maskUnits="userSpaceOnUse" x="0" y="0" width="2800" height="460"><rect width="2800" height="460" fill="url(#sides)"/></mask>
+<radialGradient id="st"><stop offset="0" stop-color="#fff"/><stop offset=".2" stop-color="#fff"/><stop offset=".3" stop-color="#8EA2FF" stop-opacity=".45"/><stop offset="1" stop-color="#8EA2FF" stop-opacity="0"/></radialGradient>
+</defs>
+<g mask="url(#sm)">
+<circle cx="1400" cy="2540" r="2540" fill="url(#halo)"/>
+<circle cx="1400" cy="2540" r="2416" fill="url(#rimglow)"/>
+<circle cx="1400" cy="2540" r="2400" fill="url(#body)"/>
+<g mask="url(#gm)" stroke="#fff" stroke-opacity=".11" stroke-width="1">
+<ellipse cx="1400" cy="2540" rx="2400" ry="2396.7"/>
+<ellipse cx="1400" cy="2540" rx="2400" ry="2386.9"/>
+<ellipse cx="1400" cy="2540" rx="2400" ry="2370.5"/>
+<ellipse cx="1400" cy="2540" rx="2400" ry="2347.6"/>
+<ellipse cx="1400" cy="2540" rx="2400" ry="2318.2"/>
+<ellipse cx="1400" cy="2540" rx="2400" ry="2282.5"/>
+<ellipse cx="1400" cy="2540" rx="2400" ry="2240.6"/>
+<path d="M57.9 550.3L181 732.7"/>
+<path d="M128.2 504.7L244.8 691.3"/>
+<path d="M200 461.5L310 652.1"/>
+<path d="M273.3 420.9L376.6 615.2"/>
+<path d="M347.9 382.9L444.4 580.6"/>
+<path d="M423.8 347.5L513.3 548.5"/>
+<path d="M500.9 314.8L583.4 518.7"/>
+<path d="M579.2 284.7L654.4 491.5"/>
+<path d="M658.4 257.5L726.3 466.7"/>
+<path d="M738.5 233L799.1 444.4"/>
+<path d="M819.4 211.3L872.6 424.8"/>
+<path d="M901 192.4L946.8 407.6"/>
+<path d="M983.2 176.5L1021.4 393.1"/>
+<path d="M1066 163.4L1096.6 381.2"/>
+<path d="M1149.1 153.1L1172.1 371.9"/>
+<path d="M1232.6 145.8L1247.9 365.3"/>
+<path d="M1316.2 141.5L1323.9 361.3"/>
+<path d="M1400 140L1400 360"/>
+<path d="M1483.8 141.5L1476.1 361.3"/>
+<path d="M1567.4 145.8L1552.1 365.3"/>
+<path d="M1650.9 153.1L1627.9 371.9"/>
+<path d="M1734 163.4L1703.4 381.2"/>
+<path d="M1816.8 176.5L1778.6 393.1"/>
+<path d="M1899 192.4L1853.2 407.6"/>
+<path d="M1980.6 211.3L1927.4 424.8"/>
+<path d="M2061.5 233L2000.9 444.4"/>
+<path d="M2141.6 257.5L2073.7 466.7"/>
+<path d="M2220.8 284.7L2145.6 491.5"/>
+<path d="M2299.1 314.8L2216.6 518.7"/>
+<path d="M2376.2 347.5L2286.7 548.5"/>
+<path d="M2452.1 382.9L2355.6 580.6"/>
+<path d="M2526.7 420.9L2423.4 615.2"/>
+<path d="M2600 461.5L2490 652.1"/>
+<path d="M2671.8 504.7L2555.2 691.3"/>
+<path d="M2742.1 550.3L2619 732.7"/>
+</g>
+<circle cx="292.6" cy="457.3" r="13" fill="url(#st)" opacity="0.9"/>
+<circle cx="583.1" cy="295.7" r="13" fill="url(#st)" opacity="0.8"/>
+<circle cx="826.1" cy="238.3" r="13" fill="url(#st)" opacity="1"/>
+<circle cx="1077.2" cy="242.8" r="13" fill="url(#st)" opacity="0.9"/>
+<circle cx="1566.5" cy="158.9" r="13" fill="url(#st)" opacity="1"/>
+<circle cx="1888.5" cy="241.6" r="13" fill="url(#st)" opacity="1"/>
+<circle cx="2289.5" cy="338.4" r="13" fill="url(#st)" opacity="0.8"/>
+<circle cx="2568.9" cy="515.3" r="13" fill="url(#st)" opacity="0.9"/>
+<circle cx="1400" cy="2540" r="2400" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+</g></svg>

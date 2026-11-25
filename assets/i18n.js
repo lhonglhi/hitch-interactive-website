@@ -33,8 +33,23 @@
     applyLang(window.__hitchLang === 'zh' ? 'en' : 'zh');
   };
 
+  // 手机页头的菜单按钮: 展开 / 收起导航; 点了导航里的链接或按 Esc 就收起
+  function setMenu(open) {
+    var h = document.querySelector('header'), btn = document.querySelector('.menubtn');
+    if (!h || !btn) return;
+    h.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  window.toggleMenu = function () {
+    var h = document.querySelector('header');
+    setMenu(!(h && h.classList.contains('menu-open')));
+  };
+
   document.addEventListener('DOMContentLoaded', function () {
     applyLang(detectLang());
+    var links = document.querySelectorAll('header nav a');
+    for (var i = 0; i < links.length; i++) links[i].addEventListener('click', function () { setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
     var track = document.getElementById('newsTrack');
     if (track) {
       var prev = document.getElementById('newsPrev'), next = document.getElementById('newsNext');
