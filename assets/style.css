@@ -125,6 +125,10 @@ details ol{margin:10px 0 0 22px}
 .strips{display:grid;gap:12px;grid-auto-rows:1fr}
 .strip .strip-logo{display:flex;align-items:center;justify-content:center;flex:0 0 260px;height:60px}
 .strip .strip-logo img{display:block;width:100%;height:auto}
+/* .tall = 两行叠着的字标 (Hitch Open): 按高度放, 不撑满宽 */
+.strip .strip-logo img.tall{width:auto;height:100%}
+/* .word = 一行排开的字标 (HOPE 四个大字): 撑满 260 太重, 收窄 */
+.strip .strip-logo img.word{width:190px}
 
 /* ---------- subpage header bands (learning / services / superstore) ---------- */
 section.band-sky,section.band-lime,section.band-green,section.band-blue,section.band-orange,section.band-black{background:var(--bg)}
