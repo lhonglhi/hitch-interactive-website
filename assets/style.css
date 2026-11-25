@@ -123,6 +123,23 @@ details ol{margin:10px 0 0 22px}
 .strip p{color:var(--muted);flex:1;min-width:260px;font-size:15px}
 .strip b{color:#fff;font-weight:500}
 .strips{display:grid;gap:12px;grid-auto-rows:1fr}
+/* 首页两个赛项: 两张并排的大照片卡 (11-24 换掉首页的两条 .strip; .strip 那套子页 learning / services 还在用) */
+.comps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.comp{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;color:var(--ink);transition:border-color .25s}
+.comp:hover{border-color:var(--line-2);color:var(--ink)}
+.comp-media{aspect-ratio:16/10;overflow:hidden;background:var(--surface-2)}
+.comp-media img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:transform .8s ease,opacity .3s}
+.comp:hover .comp-media img{transform:scale(1.04);opacity:1}
+.comp-body{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:30px 32px 32px}
+/* logo 那一行两张卡一样高, 标题才对得齐: .tall 两行字标按高放, .word 一行字标按宽放 */
+.comp-logo{height:48px;display:flex;align-items:center;margin-bottom:22px}
+.comp-logo img.tall{height:100%;width:auto}
+.comp-logo img.word{width:168px;height:auto}
+.comp h3{font-size:24px;font-weight:500;line-height:1.25;letter-spacing:-.01em;margin-bottom:10px}
+.comp p{color:var(--muted);font-size:15px;margin-bottom:26px}
+.comp .btn{margin-top:auto}
+.comp:hover .btn.ghost{background:#fff;color:#0A0A0A}
+@media(max-width:720px){.comps{grid-template-columns:1fr}}
 .strip .strip-logo{display:flex;align-items:center;justify-content:center;flex:0 0 260px;height:60px}
 .strip .strip-logo img{display:block;width:100%;height:auto}
 /* .tall = 两行叠着的字标 (Hitch Open): 按高度放, 不撑满宽 */
@@ -343,7 +360,7 @@ footer a:hover{color:#fff}
 .news-card .body > a{display:inline-block;align-self:flex-start;margin-top:auto;padding-top:14px;font-size:13.5px;font-weight:500;color:#fff}
 .news-card .body > a:hover{color:var(--muted)}
 
-@media (prefers-reduced-motion:reduce){.stars,.orbit-art .sat{animation:none}.tile .tile-media img{transition:none}}
+@media (prefers-reduced-motion:reduce){.stars,.orbit-art .sat{animation:none}.tile .tile-media img,.comp-media img{transition:none}}
 
 /* ---------- responsive ---------- */
 @media(max-width:1000px){
@@ -418,6 +435,10 @@ footer a:hover{color:#fff}
   .code-frame{padding:16px}
   .code pre{font-size:12px}
   .strip{padding:22px}
+  .comp-body{padding:22px}
+  .comp-logo{height:40px;margin-bottom:18px}
+  .comp-logo img.word{width:140px}
+  .comp h3{font-size:21px}
   .strip .strip-logo{flex:0 0 auto;max-width:100%;height:auto}
   .strip .strip-logo img{width:auto;max-width:100%;max-height:48px}
   .strip p{min-width:0;flex-basis:100%}
