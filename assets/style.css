@@ -228,7 +228,6 @@ footer a:hover{color:#fff}
 .honor-eyebrow{font-size:14px;color:var(--muted);line-height:1.4;transition:color .2s}
 .honor-title{font-size:26px;font-weight:500;letter-spacing:-.01em;line-height:1.15}
 .honor-title em{font-style:normal;color:#CD202B}
-.honor-link:hover .honor-eyebrow{color:#fff}
 /* hero with a photo (homepage): dimmed full-bleed image that fades into the page; text stays centered on top */
 .hero.photo{padding:170px 0 190px}
 .hero.photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
