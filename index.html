@@ -385,6 +385,7 @@ var HI_LOGO = {
   var LW = 247, LH = 272, C = {x: 123.2, y: 150};       /* 轨道和圈都以 C 为中心放大 / 缩小 (logo 中间偏下, 小 H 的位置) */
   var K = .86, M = 3, F0 = 1.9, F1 = 3.3;               /* 圈的间距; 3 条轨道, 从 logo 的 1.9 倍到 3.3 倍 */
   var RINGS = false;                                    /* 往 logo 里收的那一圈一圈: 12-02 厂长说先关掉看看效果 (改回 true 就回来; 关着的时候 logo 也不跟着一下一下地亮, 亮度不变) */
+  var TRACKS = false;                                   /* 3 条固定的轨道线: 12-02 厂长说也关掉, 只留移动的亮点和拖尾 (改回 true 就回来) */
   var LINE = '255,178,122', GLOW = '255,100,0';
   var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0, geo = null;
@@ -428,7 +429,7 @@ var HI_LOGO = {
     /* 轨道 + 卫星 (拖一条尾巴; 外面的轨道跑得慢) */
     for (i = 0; i < M; i++) {
       f = F0 + (F1 - F0) * i / (M - 1);
-      ring(f, .3 - .12 * i / (M - 1), 1);
+      if (TRACKS) ring(f, .3 - .12 * i / (M - 1), 1);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.lineCap = 'round';
       for (s = 0, cnt = 1 + (i + 1) % 2; s < cnt; s++) {
