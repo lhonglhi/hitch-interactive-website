@@ -375,53 +375,75 @@ var HI_LOGO = {
 </section>
 
 <script>
-/* 赛项板块的背景 (12-01 厂长定, logo 图形玩法的第 5 种「轨道 · Powered from orbit」): 中间是 Hitch Interactive 的 logo, 外面几条同形的轨道, 亮点 (卫星) 拖着尾巴沿轨道跑;
-   圈不停地从最外面的轨道往 logo 收, 每收到一圈 logo 亮一下。不跟鼠标。自己写的 canvas, 不用任何库, 不请求任何外部资源。路径 = 上面的 HI_LOGO。
+/* 赛项板块的背景 (12-01 厂长定, logo 图形玩法的第 5 种「轨道 · Powered from orbit」): 中间是 Hitch Interactive 的 logo, 外面几条同形的轨道, 亮点 (卫星) 拖着尾巴沿轨道跑。
+   12-02 厂长说 logo 有点平: logo 的填色 / 描边改成渐变 (亮的一头在左上, 另一头暗下去); 整个图形 (logo + 轨道) 是一块有透视的平面, 稍微朝鼠标那边转一点, 亮的一头也跟着挪;
+   鼠标不在板块里 / 手机上 = 自己慢慢晃。自己写的 canvas, 不用任何库, 不请求任何外部资源。路径 = 上面的 HI_LOGO。
    滚出屏幕就停; 系统设了「减少动态效果」= 只画一张不动的; 浏览器太旧 = 什么都不画 (就是原来的黑底) */
 (function () {
   var cv = document.querySelector('.orbit-bg'), hub = document.querySelector('.orbit-hub');
   if (!cv || !hub || !cv.getContext || !window.Path2D || !window.ResizeObserver || !window.IntersectionObserver || !window.HI_LOGO) return;
-  var OUTER = new Path2D(HI_LOGO.outer), INNER = new Path2D(HI_LOGO.inner);
   var LW = 247, LH = 272, C = {x: 123.2, y: 150};       /* 轨道和圈都以 C 为中心放大 / 缩小 (logo 中间偏下, 小 H 的位置) */
   var K = .86, M = 3, F0 = 1.9, F1 = 3.3;               /* 圈的间距; 3 条轨道, 从 logo 的 1.9 倍到 3.3 倍 */
   var RINGS = false;                                    /* 往 logo 里收的那一圈一圈 (力场): 12-02 厂长关掉看过, 打开又看过, 定了关 (太复杂); true = 画, logo 跟着一下一下地亮 */
   var LOGO = .5;                                        /* logo 整体的亮度 (填色 / 描边 / 光晕 / 中间小 H 一起乘): 12-02 厂长说 logo 有点抢眼, 弱化: 1 → .5 */
   var TRACKS = false;                                   /* 3 条固定的轨道线: 12-02 厂长说也关掉, 只留移动的亮点和拖尾 (改回 true 就回来) */
   var TAIL = .32;                                       /* 拖尾的长度 (logo 一圈周长的几分之几; 每条轨道上拖尾一样长)。12-02 厂长说加长: .1 → .32, 不画轨道线也看得出轨迹的形状 */
+  var TILT = .2;                                        /* 最多转多少 (弧度, .2 ≈ 11°): 鼠标到板块最边上才转到这么多; 0 = 不转 */
+  var PERS = 2.4;                                       /* 透视: 眼睛离图形多远 (logo 高度的几倍), 越小近大远小越明显 */
+  var LIFT = 14;                                        /* 中间的小 H 比外轮廓浮起来多少 (logo 坐标), 转的时候两层有一点错位; 0 = 贴在一个面上 */
   var LINE = '255,178,122', GLOW = '255,100,0';
   var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0, geo = null;
+  var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, cx = 0, cy = 0, D = 900, visible = false, raf = 0, t0 = 0, geo = null;
+  var ax = .15 * TILT, ay = -.3 * TILT, mx = 0, my = 0, mouse = false, sa = 0, ca = 1, sb = 0, cb = 1, PX = 0, PY = 0;
   var DIM = .16;                                        /* 字后面的线压到多淡 */
-  /* 外轮廓上按长度均匀取 720 个点 (卫星沿着轮廓跑用) */
-  var PTS = (function () {
+  /* 轮廓上按长度均匀取 n 个点 (有透视以后不能直接画原路径, 要一个点一个点算位置; 卫星沿着轮廓跑也用它) */
+  function sample(d, n) {
     var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), el = document.createElementNS(NS, 'path'), a = [], len, i, q;
     svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.position = 'absolute';
-    el.setAttribute('d', HI_LOGO.outer); svg.appendChild(el); document.body.appendChild(svg);
+    el.setAttribute('d', d); svg.appendChild(el); document.body.appendChild(svg);
     len = el.getTotalLength();
-    for (i = 0; i < 720; i++) { q = el.getPointAtLength(len * i / 720); a.push({x: q.x, y: q.y}); }
+    for (i = 0; i < n; i++) { q = el.getPointAtLength(len * i / n); a.push({x: q.x, y: q.y}); }
     document.body.removeChild(svg);
     return a;
-  })();
+  }
+  var PTS = sample(HI_LOGO.outer, 1440), INN = sample(HI_LOGO.inner, 480);
   function onPath(u) {                          /* 轮廓上第 u 圈 (0–1 绕一整圈) 的位置 */
     var v = (u % 1 + 1) % 1 * PTS.length, i = Math.floor(v), a = PTS[i], b = PTS[(i + 1) % PTS.length], t = v - i;
     return {x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t};
   }
   function smooth(a, b, v) { var t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
-  function ring(f, alpha, lw, path) {           /* 画一圈: path 以 C 为中心缩放 f 倍; 线宽不跟着缩放 */
+  function P(p, f, z) {                         /* logo 坐标里的点 p (以 C 为中心放大 f 倍, 浮起 z) 落在画布的哪: 结果放在 PX / PY。平面绕 logo 正中间转 ay (左右) / ax (上下), 再做透视 */
+    var x = (C.x * (1 - f) + p.x * f - LW / 2) * S, y = (C.y * (1 - f) + p.y * f - LH / 2) * S, x1, z1, k;
+    z = (z || 0) * S;
+    x1 = x * ca + z * sa; z1 = z * ca - x * sa;
+    k = D / (D - (y * sb + z1 * cb));
+    PX = cx + x1 * k; PY = cy + (y * cb - z1 * sb) * k;
+  }
+  function outline(pts, f, z) {
+    var p = new Path2D(), i;
+    for (i = 0; i < pts.length; i++) { P(pts[i], f, z); if (i) p.lineTo(PX, PY); else p.moveTo(PX, PY); }
+    p.closePath();
+    return p;
+  }
+  function ring(f, alpha, lw) {                 /* 画一圈: 外轮廓以 C 为中心缩放 f 倍; 线宽不跟着缩放 */
     if (alpha <= .004) return;
-    var s = S * f;
-    ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (ox + C.x * (1 - f) * S), dpr * (oy + C.y * (1 - f) * S));
-    ctx.lineWidth = lw / s;
+    ctx.lineWidth = lw;
     ctx.strokeStyle = 'rgba(' + LINE + ',' + Math.min(1, alpha).toFixed(3) + ')';
-    ctx.stroke(path || OUTER);
+    ctx.stroke(outline(PTS, f));
   }
   function glow(px, a) { ctx.shadowColor = 'rgba(' + GLOW + ',' + (.95 * (a == null ? 1 : a)).toFixed(3) + ')'; ctx.shadowBlur = px * dpr; }
-  function X(p, f) { return ox + (C.x * (1 - f) + p.x * f) * S; }
-  function Y(p, f) { return oy + (C.y * (1 - f) + p.y * f) * S; }
+  function sheen(rgb, a0, a1) {                 /* 渐变: 亮的一头平时在 logo 左上, 图形往哪边转就往哪边挪; 从 a0 暗到 a1 */
+    var lx = cx + (-.3 + .5 * ay / (TILT || 1)) * LW * S, ly = cy + (-.3 - .4 * ax / (TILT || 1)) * LH * S, g = ctx.createRadialGradient(lx, ly, 0, lx, ly, LH * S * 1.15);
+    g.addColorStop(0, 'rgba(' + rgb + ',' + Math.min(1, a0).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + rgb + ',' + Math.min(1, a1).toFixed(3) + ')');
+    return g;
+  }
   function draw(t) {
-    var lk = -Math.log(K), phase = still ? .35 : t * .5, pulse = RINGS ? Math.exp(-(phase % 1) * 3.5) : .3, i, j, f, s, q, cnt, u, tail, a, b, hd, SEG = 84;
+    var lk = -Math.log(K), phase = still ? .35 : t * .5, pulse = RINGS ? Math.exp(-(phase % 1) * 3.5) : .3, i, j, f, s, q, cnt, u, tail, x0, y0, o, SEG = 84;
+    sa = Math.sin(ay); ca = Math.cos(ay); sb = Math.sin(ax); cb = Math.cos(ax);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineJoin = 'round';
     /* 往里收的圈: 离 logo 越近越亮 */
     for (j = RINGS ? Math.ceil(Math.log(F1) / lk) + 1 : 0; j >= 1; j--) {
       f = Math.exp((j - phase % 1) * lk);
@@ -429,34 +451,35 @@ var HI_LOGO = {
       ring(f, (1 - smooth(F1 * .82, F1, f)) * (.05 + .45 * Math.pow((F1 - f) / (F1 - 1), 1.7)), 1);
     }
     /* 轨道 + 卫星 (拖一条尾巴; 外面的轨道跑得慢) */
+    ctx.lineCap = 'butt';                               /* 拖尾是一小段一小段半透明的线接起来的: 用圆头的话接头处叠在一起, 看着像一串珠子 */
     for (i = 0; i < M; i++) {
       f = F0 + (F1 - F0) * i / (M - 1);
       if (TRACKS) ring(f, .3 - .12 * i / (M - 1), 1);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.lineCap = 'butt';                             /* 拖尾是一小段一小段半透明的线接起来的: 用圆头的话接头处叠在一起, 看着像一串珠子 */
       for (s = 0, cnt = 1 + (i + 1) % 2; s < cnt; s++) {
         u = (still ? 0 : t * .16 / Math.pow(f, 1.5)) + i * .37 + s / cnt + .08; tail = TAIL / f;
+        P(onPath(u - tail), f); x0 = PX; y0 = PY;
+        ctx.lineWidth = 1.6;
         for (q = 0; q < SEG; q++) {
-          a = onPath(u - tail * (1 - q / SEG)); b = onPath(u - tail * (1 - (q + 1) / SEG));
-          ctx.strokeStyle = 'rgba(' + LINE + ',' + (.9 * Math.pow((q + 1) / SEG, 2)).toFixed(3) + ')'; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.moveTo(X(a, f), Y(a, f)); ctx.lineTo(X(b, f), Y(b, f)); ctx.stroke();
+          P(onPath(u - tail * (1 - (q + 1) / SEG)), f);
+          ctx.strokeStyle = 'rgba(' + LINE + ',' + (.9 * Math.pow((q + 1) / SEG, 2)).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(PX, PY); ctx.stroke();
+          x0 = PX; y0 = PY;
         }
-        hd = onPath(u);
-        glow(12); ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(X(hd, f), Y(hd, f), 2.6, 0, 7); ctx.fill();
+        glow(12); ctx.fillStyle = '#fff';               /* 亮点 = 拖尾的最前头 */
+        ctx.beginPath(); ctx.arc(PX, PY, 2.6, 0, 7); ctx.fill();
         ctx.shadowBlur = 0;
       }
     }
-    /* logo: 里面铺一层淡淡的颜色, 跟着亮; 轮廓发光; 中间的小 H */
-    ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * ox, dpr * oy);
-    ctx.fillStyle = '#0A0A0A'; ctx.fill(OUTER);
-    ctx.fillStyle = 'rgba(' + GLOW + ',' + ((.08 + .16 * pulse) * LOGO).toFixed(3) + ')'; ctx.fill(OUTER);
-    glow(46, LOGO); ring(1, (.4 + .5 * pulse) * LOGO, 1.6);
-    glow(14, LOGO); ring(1, .95 * LOGO, 1.6);
+    /* logo: 里面铺一层渐变的颜色; 轮廓发光, 也是一头亮一头暗; 中间的小 H 浮起来一点 */
+    o = outline(PTS, 1);
+    ctx.fillStyle = '#0A0A0A'; ctx.fill(o);
+    ctx.fillStyle = sheen(GLOW, (.3 + .3 * pulse) * LOGO, .02 * LOGO); ctx.fill(o);
+    ctx.lineWidth = 1.6;
+    glow(46, LOGO); ctx.strokeStyle = sheen(LINE, (.6 + .75 * pulse) * LOGO, (.15 + .2 * pulse) * LOGO); ctx.stroke(o);
+    glow(14, LOGO); ctx.strokeStyle = sheen(LINE, 1.7 * LOGO, .45 * LOGO); ctx.stroke(o);
     ctx.shadowBlur = 0;
-    ring(1, .75 * LOGO, 1.3, INNER);
+    ctx.lineWidth = 1.3; ctx.strokeStyle = sheen(LINE, 1.4 * LOGO, .4 * LOGO); ctx.stroke(outline(INN, 1, LIFT));
     /* 字后面的线压淡 (只留 hub 那一块是亮的) */
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'destination-in';
     ctx.fillStyle = fade(); ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = 'source-over';
@@ -472,6 +495,7 @@ var HI_LOGO = {
     if (!w || !h || !hr.width) return;
     S = Math.min(hr.width * .62 / LW, hr.height * .62 / LH);
     ox = hx + hr.width / 2 - LW / 2 * S; oy = hy + hr.height / 2 - LH / 2 * S;
+    cx = ox + LW / 2 * S; cy = oy + LH / 2 * S; D = PERS * LH * S;
     geo = {narrow: hr.width > cm.width * .8, x0: hx, x1: hx + hr.width, e: hr.width * .2, y1: hy + hr.height};
     draw(t0);
   }
@@ -486,12 +510,23 @@ var HI_LOGO = {
     }
     return g;
   }
+  function unit(v) { return Math.max(-1, Math.min(1, v)); }
   function frame(now) {
-    raf = 0; t0 = now / 1000; draw(t0);
+    var t = now / 1000, dt = Math.min(.1, Math.max(0, t - t0)), e = 1 - Math.exp(-dt * 4);
+    /* 往哪转: 鼠标在板块里 = 朝鼠标那边 (鼠标那一侧往后退); 不在 = 自己慢慢晃。慢慢跟过去, 不跳 */
+    var gx = mouse ? mx : Math.sin(t * .45) * .4 - .15, gy = mouse ? my : Math.cos(t * .33) * .3 - .1;
+    ay += (gx * TILT - ay) * e; ax += (-gy * TILT - ax) * e;
+    raf = 0; t0 = t; draw(t0);
     if (visible) raf = requestAnimationFrame(frame);
   }
   var ro = new ResizeObserver(resize); ro.observe(cv); ro.observe(hub); resize();
   if (still) return;
+  cv.parentNode.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || !w) return;
+    var r = cv.getBoundingClientRect();
+    mx = unit((e.clientX - r.left - cx) / (w * .6)); my = unit((e.clientY - r.top - cy) / (h * .5)); mouse = true;
+  });
+  cv.parentNode.addEventListener('pointerleave', function () { mouse = false; });
   new IntersectionObserver(function (es) {
     visible = es[es.length - 1].isIntersecting;
     if (visible && !raf) raf = requestAnimationFrame(frame);
