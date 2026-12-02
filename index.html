@@ -6,7 +6,7 @@
 <title>Hitch Interactive | A Hitchhiker's Guide to Embodied AI</title>
 <meta name="description" content="Hitch Interactive is the Physical-AI hub: competitions, learning, the robotics superstore, and embodied-AI services.">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="assets/style.css?v=20261124i">
+<link rel="stylesheet" href="assets/style.css?v=20261201a">
 <link rel="icon" href="assets/favicon.svg">
 <script src="assets/i18n.js?v=20261120zh"></script>
 <script src="assets/inquiry.js?v=20261120zh"></script>
@@ -33,9 +33,11 @@
 </header>
 
 <!-- ============ hero ============ -->
-<!-- 11-24: 大 hero, 字居中; 背景 = 用 logo 图形做的 (assets/hero-h.svg: 很大的 Hitch Interactive logo 外轮廓从底部升起来, 只露上半截, 轮廓发光, 里面一圈圈缩小的同形轮廓); 11-24 厂长定: 第一个按钮从「进入机器人超市」换成 Explore on GitHub -->
+<!-- 11-24: 大 hero, 字居中; 背景 = 用 logo 图形做的: 很大的 Hitch Interactive logo 外轮廓从底部升起来, 只露上半截, 轮廓发光 (assets/hero-h-rim.svg, 不动);
+     12-01 厂长定: 里面一圈圈缩小的同形轮廓换成会动的 (logo 图形玩法的第 1 种「套圈」, 见 hero 下面那段脚本), 画在 .hero-art 里的 canvas 上;
+     11-24 厂长定: 第一个按钮从「进入机器人超市」换成 Explore on GitHub -->
 <div class="hero brand">
-  <div class="hero-art" aria-hidden="true"><div class="hero-art-hot"></div></div>
+  <div class="hero-art" aria-hidden="true"><canvas></canvas></div>
   <div class="wrap">
     <h1 data-zh="<span class='nb'>让物理 AI 从</span> <span class='nb'>AlphaGo 时刻</span><span class='nb'>走向全球部署</span>">Mature physical AI from AlphaGo moments to global deployment</h1>
     <p class="sub" data-zh="Hitch Interactive 是开源平台，物理 AI 技能在这里被排名、学习并获得信任。我们的锦标赛汇聚创新者；我们为他们提供开源模型、排行榜和参考设计，在硅谷训练，部署全球。">Hitch Interactive is the open-source platform where physical AI skills are ranked, learned, and trusted.
@@ -47,27 +49,70 @@
   </div>
 </div>
 <script>
-/* hero 互动: 鼠标在 hero 里移动, logo 图形离鼠标最近的那一段亮起来 (样式见 style.css 的 .hero-art-hot)。自己写的, 不用任何库。
-   只在有鼠标的设备上跑; 触屏 / 系统设了「减少动态效果」不跑, 保持静态图 */
+/* hero 互动 (12-01 厂长定, 用 logo 图形玩法的第 1 种「套圈」): logo 外轮廓里面一圈套一圈, 圈一层层朝鼠标那边收, 外面的圈先动, 里面的慢一拍;
+   鼠标 2.5 秒没动 / 手机上 (没有鼠标) = 自己慢慢晃。自己写的 canvas, 不用任何库, 不请求任何外部资源 (中国也一样能用)。
+   外轮廓和光晕是背景图 assets/hero-h-rim.svg (不动), canvas 只画里面那几圈细线; 位置和大小从 .hero-art 的 background-size 算, 跟背景图对得上。
+   轮廓路径 = 官方文件 HI-Logo2.svg 的外轮廓原样 (坐标系 247×272; 同 源素材/logo-play)。
+   系统设了「减少动态效果」= 只画一次, 不动; 浏览器太旧 (没有 Path2D / ResizeObserver) = 只有背景图; 滚出屏幕就停 */
 (function () {
-  var hero = document.querySelector('.hero.brand'), hot = hero && hero.querySelector('.hero-art-hot');
-  if (!hot || !window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var tx = 0, ty = 0, x = 0, y = 0, on = false, raf = 0;
-  function frame() {
-    x += (tx - x) * .16; y += (ty - y) * .16;          /* 光慢半拍跟上鼠标 */
-    hot.style.setProperty('--mx', x.toFixed(1) + 'px'); hot.style.setProperty('--my', y.toFixed(1) + 'px');
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > .4 ? requestAnimationFrame(frame) : 0;
+  var hero = document.querySelector('.hero.brand'), art = hero && hero.querySelector('.hero-art'), cv = art && art.querySelector('canvas');
+  if (!cv || !cv.getContext || !window.Path2D || !window.ResizeObserver || !window.IntersectionObserver) return;
+  var OUTER = new Path2D("M197.379 50.1285C185.183 50.1296 173.424 54.6746 164.398 62.8767C155.372 71.0788 149.725 82.3496 148.56 94.49C148.502 95.5966 148.011 96.6357 147.193 97.3827C146.374 98.1297 145.294 98.5243 144.187 98.481C143.08 98.4378 142.034 97.9603 141.276 97.1517C140.519 96.3431 140.11 95.2684 140.139 94.1607V70.2772V70.0695C140.139 51.4859 132.756 33.6636 119.616 20.523C106.475 7.3824 88.6531 0 70.0695 0C51.486 0 33.6632 7.3824 20.5227 20.523C7.38216 33.6636 0 51.4859 0 70.0695C0.00698231 70.1385 0.00698231 70.2082 0 70.2772V210.402C0.427237 226.508 6.99703 241.842 18.3632 253.262C29.7293 264.682 45.0315 271.323 61.1358 271.826C77.24 272.329 92.9273 266.656 104.984 255.968C117.041 245.279 124.555 230.386 125.986 214.337C126.05 213.265 126.521 212.259 127.303 211.523C128.085 210.787 129.119 210.379 130.193 210.38H130.322C131.396 210.379 132.43 210.787 133.212 211.523C133.994 212.259 134.465 213.265 134.529 214.337C135.514 228.85 142.103 242.41 152.904 252.153C163.705 261.896 177.871 267.057 192.407 266.546C206.944 266.035 220.713 259.892 230.803 249.415C240.893 238.938 246.513 224.948 246.477 210.402V98.3679C246.279 85.4868 241.016 73.2018 231.827 64.1731C222.638 55.1444 210.261 50.0987 197.379 50.1285Z");
+  var N = 7, K = .86, LAG = 12;                 /* 7 圈, 每圈是外面那圈的 0.86 倍; 拖尾分 12 级 */
+  var BASE = {x: 123.2, y: 158}, R = {x: 62, y: 46};   /* 圈默认往 BASE 收 (同原来那张静态图); 鼠标最多把这个点带偏 R */
+  var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var w = 0, h = 0, dpr = 1, S = 3, ox = 0, oy = 0, visible = false, raf = 0, last = 0, lastMove = -1e9, mouse = {x: 0, y: 0}, lag = [], i;
+  for (i = 0; i <= LAG; i++) lag.push({x: 0, y: 0});
+  function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+  function lagAt(u) {                           /* 拖尾上第 u 段 (0 = 最跟手, 1 = 最慢) 的位置 */
+    var v = Math.max(0, Math.min(1, u)) * LAG, j = Math.min(LAG - 1, Math.floor(v)), t = v - j;
+    return {x: lag[j].x + (lag[j + 1].x - lag[j].x) * t, y: lag[j].y + (lag[j + 1].y - lag[j].y) * t};
   }
+  function draw() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.save();                                 /* 圈只画在 logo 轮廓里面: 偏得厉害时不会从两个圆顶中间的缺口戳出去 */
+    ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * ox, dpr * oy); ctx.clip(OUTER);
+    for (var i = N; i >= 1; i--) {              /* 第 i 圈缩到 K^i, 缩放中心 = BASE 往鼠标那边偏; 线宽不跟着缩放 */
+      var d = lagAt(i / N), f = Math.pow(K, i), s = S * f, fx = BASE.x + d.x * R.x, fy = BASE.y + d.y * R.y;
+      ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (ox + fx * (1 - f) * S), dpr * (oy + fy * (1 - f) * S));
+      ctx.lineWidth = 1 / s;
+      ctx.strokeStyle = 'rgba(255,178,122,' + (.6 * Math.pow(1 - i / (N + 1), 1.2)).toFixed(3) + ')';
+      ctx.stroke(OUTER);
+    }
+    ctx.restore();
+  }
+  function resize() {
+    var q = parseFloat(getComputedStyle(art).backgroundSize) / 2800 || 1;   /* 背景图 (画布 2800×530, logo 放大 3 倍, 圆顶往下露 380) 现在缩放了多少 */
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    S = 3 * q; ox = w / 2 - 123.2 * S; oy = h - 380 * q;
+    draw();
+  }
+  function frame(now) {
+    raf = 0;
+    var dt = Math.min(.05, (now - (last || now)) / 1000), t = now / 1000, idle = now - lastMove > 2500;
+    last = now;
+    var mx = idle ? Math.cos(t * .45) * .55 : mouse.x, my = idle ? Math.sin(t * .62) * .5 : mouse.y;
+    var a0 = 1 - Math.pow(.84, dt * 60), a1 = 1 - Math.pow(.8, dt * 60);    /* 按时间算, 高刷新率屏幕上速度一样 */
+    lag[0].x += (mx - lag[0].x) * a0; lag[0].y += (my - lag[0].y) * a0;
+    for (var i = 1; i <= LAG; i++) { lag[i].x += (lag[i - 1].x - lag[i].x) * a1; lag[i].y += (lag[i - 1].y - lag[i].y) * a1; }
+    draw();
+    if (visible) raf = requestAnimationFrame(frame);
+  }
+  new ResizeObserver(resize).observe(cv); resize();
+  if (still) return;
+  new IntersectionObserver(function (es) {
+    visible = es[es.length - 1].isIntersecting;
+    if (visible && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+  }, {rootMargin: '100px'}).observe(cv);
   hero.addEventListener('pointermove', function (e) {
     if (e.pointerType && e.pointerType !== 'mouse') return;
-    var r = hot.getBoundingClientRect(), half = Math.min(r.width * .57, 400);   /* logo 图形的半宽 (桌面 370px) 再多一点 */
-    /* 光只落在图形上: 横向夹在图形左右之间, 竖向不高过圆顶 (鼠标在标题那里时, 亮的是它正下方的圆顶) */
-    tx = Math.max(r.width / 2 - half, Math.min(r.width / 2 + half, e.clientX - r.left));
-    ty = Math.max(r.height * .3, e.clientY - r.top);
-    if (!on) { on = true; x = tx; y = ty; hot.classList.add('on'); }
-    if (!raf) raf = requestAnimationFrame(frame);
+    var r = hero.getBoundingClientRect();
+    mouse.x = clamp((e.clientX - r.left) / r.width * 2 - 1); mouse.y = clamp((e.clientY - r.top) / r.height * 2 - 1);
+    lastMove = performance.now();
   });
-  hero.addEventListener('pointerleave', function () { on = false; hot.classList.remove('on'); });
 })();
 </script>
 

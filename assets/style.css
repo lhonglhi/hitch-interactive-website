@@ -232,18 +232,15 @@ footer a:hover{color:#fff}
 .hero.photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:0}
 .hero.photo:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.74) 0%,rgba(10,10,10,.64) 30%,rgba(10,10,10,.70) 62%,#0A0A0A 100%)}
 .hero.photo .sub{color:#D4D4D4}
-/* hero · brand (首页 11-24 起用这版; 上面 .hero.photo 是之前字压在照片上的那版, 留着备用): 大 hero, 字居中, 底部升起一个很大的 logo 图形 (assets/hero-h.svg = HI-Logo2 的外轮廓, 只露上半截; 出图脚本在 源素材/hero-art/make_brand.py)
+/* hero · brand (首页 11-24 起用这版; 上面 .hero.photo 是之前字压在照片上的那版, 留着备用): 大 hero, 字居中, 底部升起一个很大的 logo 图形 (assets/hero-h-rim.svg = HI-Logo2 的外轮廓 + 光晕, 只露上半截; 出图脚本在 源素材/hero-art/make_brand.py, 带 --no-rings: 里面那几圈由 canvas 画)
    图里 logo 宽 741px (画布 2800×530, 圆顶最高点离画布顶 150, 往下露 380); 900 以下 logo 宽 = 78vw, 600 以下 = 114vw (两边出血) */
 .hero.brand{padding:96px 0 470px}
 .hero.brand h1{margin-top:0}
-.hero-art{position:absolute;left:0;right:0;bottom:0;height:530px;z-index:0;pointer-events:none;background:url(hero-h.svg) 50% 100%/2800px 530px no-repeat;
+.hero-art{position:absolute;left:0;right:0;bottom:0;height:530px;z-index:0;pointer-events:none;background:url(hero-h-rim.svg) 50% 100%/2800px 530px no-repeat;
   -webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
-/* hero 互动 (11-24 厂长定, 不用任何库): 鼠标在 hero 里移动, logo 图形离鼠标最近的那一段亮起来。
-   做法: .hero-art 里再叠一层更亮的同一张图 (hero-h-hot.svg, 同一个脚本出的, 只是光晕 / 线更亮), 用一个跟着鼠标走的圆形遮罩只露出一小块;
-   位置由 index.html 里 hero 下面那段脚本写进 --mx / --my。触屏、没有鼠标、系统设了「减少动态效果」时脚本不跑, 这层一直是透明的 = 原来的静态图 */
-.hero-art-hot{position:absolute;inset:0;background:url(hero-h-hot.svg);background-position:inherit;background-size:inherit;background-repeat:inherit;opacity:0;transition:opacity .6s ease;
-  -webkit-mask-image:radial-gradient(circle 360px at var(--mx,50%) var(--my,150px),#000 0,rgba(0,0,0,.55) 40%,transparent 100%);mask-image:radial-gradient(circle 360px at var(--mx,50%) var(--my,150px),#000 0,rgba(0,0,0,.55) 40%,transparent 100%)}
-.hero-art-hot.on{opacity:1}
+/* hero 互动 (12-01 厂长定, logo 图形玩法的第 1 种「套圈」, 不用任何库): logo 里面那几圈画在 canvas 上, 朝鼠标那边收 (脚本在 index.html 的 hero 下面)。
+   canvas 贴在 .hero-art 里居中, 最宽 900px (logo 桌面宽 741px; 手机上 logo 比屏幕宽, canvas = 屏幕宽); 底部的渐隐跟着 .hero-art 的遮罩 */
+.hero-art canvas{position:absolute;left:50%;top:0;width:100%;max-width:900px;height:100%;transform:translateX(-50%);display:block}
 .hero.brand + .honor{margin-top:0;padding:40px 0;border-top:1px solid var(--line)}
 .stars{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.55;
   background-image:
