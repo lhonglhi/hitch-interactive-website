@@ -127,29 +127,38 @@ details ol{margin:10px 0 0 22px}
 .strip p{color:var(--muted);flex:1;min-width:260px;font-size:15px}
 .strip b{color:#fff;font-weight:500}
 .strips{display:grid;gap:12px;grid-auto-rows:1fr}
-/* 首页两个赛项 (12-01 方案 C): 背景是铺满板块的 canvas.orbit-bg (logo 图形玩法的第 5 种「轨道」, 脚本在 index.html 这个 section 下面), logo 在正中间的 .orbit-hub 里;
-   两个赛项不要照片不要卡片框, 只有 logo / 赛事名 / 一段话 / 按钮, 一左一右; 字后面的线由脚本压淡 */
+/* 首页两个赛项 (12-01 方案 D): 背景是铺满板块的 canvas.orbit-bg (logo 图形玩法的第 5 种「轨道」, 脚本在 index.html 这个 section 下面), Hitch Interactive 的 logo 在正中间的 .orbit-hub 里 (不占格子, 绝对定位在中间那一列);
+   左右各一个赛事的字标, 鼠标放上 / 键盘选中才展开 .comp-more (赛事名 / 一段话 / 按钮); 整列都是感应区; 没有鼠标的设备和窄屏一直展开 */
 .comps-sec{position:relative;overflow:hidden}
 .comps-sec .wrap{position:relative;z-index:1}
 .orbit-bg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-/* 两边的字顶对齐 (两段话不一样长), 作为一组在 520px 高的板块里上下居中; .orbit-hub 不占格子, 绝对定位在中间那一列 */
-.comps{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,40%) minmax(0,1fr);align-items:start;align-content:center;min-height:520px}
+.comps{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,40%) minmax(0,1fr);min-height:520px}
 .orbit-hub{position:absolute;left:30%;width:40%;top:0;bottom:0}
-.comp:first-child{padding-right:24px}
-.comp:last-child{grid-column:3;padding-left:24px}
-.comp{display:flex;flex-direction:column;align-items:flex-start;color:var(--ink)}
+.comp{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
 .comp:hover{color:var(--ink)}
-/* logo 那一行两边一样高, 标题才对得齐: .tall 两行字标按高放, .word 一行字标按宽放 */
-.comp-logo{height:48px;display:flex;align-items:center;margin-bottom:22px}
+.comp:last-child{grid-column:3}
+/* 字标那一行两边一样高: .tall 两行字标按高放, .word 一行字标按宽放 */
+.comp-logo{height:72px;display:flex;align-items:center}
 .comp-logo img.tall{height:100%;width:auto}
-.comp-logo img.word{width:168px;height:auto}
-.comp h3{font-size:24px;font-weight:500;line-height:1.25;letter-spacing:-.01em;margin-bottom:10px}
-.comp p{color:var(--muted);font-size:15px;margin-bottom:26px}
+.comp-logo img.word{width:230px;height:auto}
+.comp-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .35s}
+.comp-more-in{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.comp:hover .comp-more,.comp:focus-visible .comp-more{grid-template-rows:1fr;opacity:1}
+.comp h3{font-size:24px;font-weight:500;line-height:1.25;letter-spacing:-.01em;margin:26px 0 10px}
+.comp p{color:var(--muted);font-size:15px;margin-bottom:26px;max-width:320px}
+@media(hover:none){.comp-more{grid-template-rows:1fr;opacity:1}}
+@media(prefers-reduced-motion:reduce){.comp-more{transition:none}}
 @media(max-width:960px){
   .comps{grid-template-columns:1fr;min-height:0}
   .orbit-hub{position:static;width:auto;order:-1;height:340px;margin-bottom:40px}
-  .comp:first-child{padding-right:0}
-  .comp:last-child{grid-column:1;padding-left:0;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+  .comp{align-items:flex-start;text-align:left}
+  .comp:last-child{grid-column:1;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+  .comp-logo{height:48px}
+  .comp-logo img.word{width:168px}
+  .comp-more{grid-template-rows:1fr;opacity:1}
+  .comp-more-in{align-items:flex-start}
+  .comp h3{margin-top:22px}
+  .comp p{max-width:none}
 }
 .strip .strip-logo{display:flex;align-items:center;justify-content:center;flex:0 0 260px;height:60px}
 .strip .strip-logo img{display:block;width:100%;height:auto}
@@ -448,9 +457,9 @@ footer a:hover{color:#fff}
   .code-frame{padding:16px}
   .code pre{font-size:12px}
   .strip{padding:22px}
-  .comp-logo{height:40px;margin-bottom:18px}
+  .comp-logo{height:40px}
   .comp-logo img.word{width:140px}
-  .comp h3{font-size:21px}
+  .comp h3{font-size:21px;margin-top:18px}
   .strip .strip-logo{flex:0 0 auto;max-width:100%;height:auto}
   .strip .strip-logo img{width:auto;max-width:100%;max-height:48px}
   .strip p{min-width:0;flex-basis:100%}

@@ -6,7 +6,7 @@
 <title>Hitch Interactive | A Hitchhiker's Guide to Embodied AI</title>
 <meta name="description" content="Hitch Interactive is the Physical-AI hub: competitions, learning, the robotics superstore, and embodied-AI services.">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="assets/style.css?v=20261201d">
+<link rel="stylesheet" href="assets/style.css?v=20261201e">
 <link rel="icon" href="assets/favicon.svg">
 <script src="assets/i18n.js?v=20261120zh"></script>
 <script src="assets/inquiry.js?v=20261120zh"></script>
@@ -341,8 +341,9 @@ var HI_LOGO = {
 </section>
 
 <!-- ============ the two competitions ============ -->
-<!-- 12-01 方案 C (分支 home-dark-orbit-hub, 厂长: 后面的图形大一点, 前面不要图, 更简单): 背景 = logo 图形玩法的第 5 种「轨道」(canvas.orbit-bg, 铺满这个 section, 脚本在 section 下面), logo 在正中间 (.orbit-hub 是给它留的空位);
-     两个赛项去掉照片和卡片框, 只剩字, 一左一右; 窄屏: 图形在上, 两个赛项在下面排成一列。方案 A (照片卡片盖在图形上) = 分支 home-dark, 方案 B (图形单独放在卡片上方) = 分支 home-dark-orbit-top -->
+<!-- 12-01 方案 D (分支 home-dark-orbit-hover, 厂长: 两个赛事都只放 logo, 鼠标放上再展开): 背景 = logo 图形玩法的第 5 种「轨道」(canvas.orbit-bg, 铺满这个 section, 脚本在 section 下面), Hitch Interactive 的 logo 在正中间 (.orbit-hub 是给它留的空位);
+     左右各一个赛事的字标, 鼠标放上 (或键盘选中) 才展开赛事名 / 一段话 / 按钮 (.comp-more), 整块是一个链接; 没有鼠标的设备 (手机 / 平板) 和窄屏一直是展开的。
+     其它方案: A (照片卡片盖在图形上) = 分支 home-dark, B (图形单独放在卡片上方) = home-dark-orbit-top, C (字一直摆着) = home-dark-orbit-hub -->
 <section class="band-black comps-sec">
   <canvas class="orbit-bg" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -351,23 +352,23 @@ var HI_LOGO = {
          照片 1600×1000: comp-racing.jpg = hitchopen.ai 首页那张天门洞下的赛车追拍, comp-hope.jpg = 进博会机器人对打击球 (怎么裁的见 源素材/comp-photos/make_comp_photos.py) -->
     <div class="comps">
     <a class="comp" href="https://hitchopen.ai/racing.html" target="_blank" rel="noopener">
-      <div class="comp-body">
-        <div class="comp-logo"><img class="tall" src="assets/hitchopen-red.svg" alt="Hitch Open"></div>
+      <div class="comp-logo"><img class="tall" src="assets/hitchopen-red.svg" alt="Hitch Open"></div>
+      <div class="comp-more"><div class="comp-more-in">
         <h3 data-zh="Hitch Open <span class='nb'>世界AI</span><span class='nb'>竞速锦标赛</span>">Hitch Open World AI Racing Championships</h3>
         <p data-zh="L4-L5 全自动驾驶挑战天门山九十九道弯，AI 首次在真实世界完成“感知、决策、执行”完整闭环。">Fully autonomous L4-L5 racing on Tianmen Mountain's 99 Bends. AI's first complete perception-decision-action loop in the wild.</p>
         <span class="btn ghost" data-zh="了解赛事 ↗">Explore the race ↗</span>
-      </div>
+      </div></div>
     </a>
 
     <div class="orbit-hub" aria-hidden="true"></div>
 
     <a class="comp" href="https://hitchopen.ai/hope.html" target="_blank" rel="noopener">
-      <div class="comp-body">
-        <div class="comp-logo"><img class="word" src="assets/hope-red.svg" alt="HOPE"></div>
+      <div class="comp-logo"><img class="word" src="assets/hope-red.svg" alt="HOPE"></div>
+      <div class="comp-more"><div class="comp-more-in">
         <h3 data-zh="Hitch Open AI <span class='nb'>自主决策</span><span class='nb'>乒乓挑战赛</span>">HOPE AI Challenge</h3>
         <p data-zh="人形机器人无遥控、无脚本、无干预，自主完成“感知、预测、规划、击球”闭环。2026 年 8 月作为正式比赛项目登陆北京第二届世界人形机器人运动会。">Humanoid robots close the perceive-predict-plan-strike loop with no remote control, no scripts, no intervention. An official competition of the 2nd World Humanoid Robot Games in Beijing, August 2026.</p>
         <span class="btn ghost" data-zh="了解赛事 ↗">Explore the challenge ↗</span>
-      </div>
+      </div></div>
     </a>
     </div>
   </div>
@@ -385,8 +386,11 @@ var HI_LOGO = {
   var K = .86, M = 3, F0 = 1.9, F1 = 3.3;               /* 圈的间距; 3 条轨道, 从 logo 的 1.9 倍到 3.3 倍 */
   var LINE = '255,178,122', GLOW = '255,100,0';
   var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0, fade = null;
-  var DIM = .16;                                        /* 字后面的线压到多淡 */
+  var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0, geo = null;
+  /* 左右两边的线: 平时 (只有字标) 留 HI 这么亮, 哪边的字展开了哪边压到 LO; 没有鼠标的设备字一直展开, 两边一直是 LO */
+  var HI = .36, LO = .14, comps = hub.parentNode.querySelectorAll('.comp');
+  var noHover = !!window.matchMedia && matchMedia('(hover:none)').matches;
+  var dimT = [noHover ? LO : HI, noHover ? LO : HI], dimC = dimT.slice();
   /* 外轮廓上按长度均匀取 720 个点 (卫星沿着轮廓跑用) */
   var PTS = (function () {
     var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), el = document.createElementNS(NS, 'path'), a = [], len, i, q;
@@ -453,7 +457,7 @@ var HI_LOGO = {
     /* 字后面的线压淡 (只留 hub 那一块是亮的) */
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'destination-in';
-    ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = fade(); ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = 'source-over';
   }
   function resize() {
@@ -463,26 +467,37 @@ var HI_LOGO = {
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     /* logo 摆在 .orbit-hub 正中间, 大小跟着它走; 轨道和往里收的圈比它大得多, 铺到字后面和板块外面 (被板块裁掉) */
     var cr = cv.getBoundingClientRect(), hr = hub.getBoundingClientRect(), cm = hub.parentNode.getBoundingClientRect();
-    var hx = hr.left - cr.left, hy = hr.top - cr.top, dim = 'rgba(0,0,0,' + DIM + ')', e;
+    var hx = hr.left - cr.left, hy = hr.top - cr.top;
     if (!w || !h || !hr.width) return;
     S = Math.min(hr.width * .62 / LW, hr.height * .62 / LH);
     ox = hx + hr.width / 2 - LW / 2 * S; oy = hy + hr.height / 2 - LH / 2 * S;
-    if (hr.width > cm.width * .8) {                     /* 窄屏: 图形在上, 字在下面: 从上往下淡 */
-      fade = ctx.createLinearGradient(0, 0, 0, h);
-      e = hy + hr.height;
-      fade.addColorStop(0, '#000'); fade.addColorStop(Math.min(1, (e - 40) / h), '#000'); fade.addColorStop(Math.min(1, (e + 30) / h), dim); fade.addColorStop(1, dim);
-    } else {                                            /* 宽屏: 字在左右两边: 中间亮, 两边淡 */
-      fade = ctx.createLinearGradient(0, 0, w, 0);
-      e = hr.width * .2;
-      fade.addColorStop(0, dim); fade.addColorStop(Math.max(0, hx - 8) / w, dim); fade.addColorStop((hx + e) / w, '#000');
-      fade.addColorStop((hx + hr.width - e) / w, '#000'); fade.addColorStop(Math.min(w, hx + hr.width + 8) / w, dim); fade.addColorStop(1, dim);
-    }
+    geo = {narrow: hr.width > cm.width * .8, x0: hx, x1: hx + hr.width, e: hr.width * .2, y1: hy + hr.height};
     draw(t0);
   }
+  function fade() {                                     /* 只留 hub 那一块是亮的 */
+    var g, l = 'rgba(0,0,0,' + dimC[0].toFixed(3) + ')', r = 'rgba(0,0,0,' + dimC[1].toFixed(3) + ')', lo = 'rgba(0,0,0,' + LO + ')';
+    if (geo.narrow) {                                   /* 窄屏: 图形在上, 字在下面 (一直展开): 从上往下淡 */
+      g = ctx.createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, '#000'); g.addColorStop(Math.min(1, (geo.y1 - 40) / h), '#000'); g.addColorStop(Math.min(1, (geo.y1 + 30) / h), lo); g.addColorStop(1, lo);
+    } else {                                            /* 宽屏: 赛事在左右两边: 中间亮, 两边淡 */
+      g = ctx.createLinearGradient(0, 0, w, 0);
+      g.addColorStop(0, l); g.addColorStop(Math.max(0, geo.x0 - 8) / w, l); g.addColorStop((geo.x0 + geo.e) / w, '#000');
+      g.addColorStop((geo.x1 - geo.e) / w, '#000'); g.addColorStop(Math.min(w, geo.x1 + 8) / w, r); g.addColorStop(1, r);
+    }
+    return g;
+  }
   function frame(now) {
+    var dt = Math.min(.1, Math.max(0, now / 1000 - t0)), k = 1 - Math.exp(-dt * 7);
+    dimC[0] += (dimT[0] - dimC[0]) * k; dimC[1] += (dimT[1] - dimC[1]) * k;
     raf = 0; t0 = now / 1000; draw(t0);
     if (visible) raf = requestAnimationFrame(frame);
   }
+  if (!noHover) [0, 1].forEach(function (i) {
+    function set(open) { return function () { dimT[i] = open ? LO : HI; if (still) { dimC[i] = dimT[i]; draw(t0); } }; }
+    if (!comps[i]) return;
+    comps[i].addEventListener('mouseenter', set(true)); comps[i].addEventListener('mouseleave', set(false));
+    comps[i].addEventListener('focus', set(true)); comps[i].addEventListener('blur', set(false));
+  });
   var ro = new ResizeObserver(resize); ro.observe(cv); ro.observe(hub); resize();
   if (still) return;
   new IntersectionObserver(function (es) {
