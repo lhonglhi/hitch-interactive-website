@@ -6,7 +6,7 @@
 <title>Hitch Interactive | A Hitchhiker's Guide to Embodied AI</title>
 <meta name="description" content="Hitch Interactive is the Physical-AI hub: competitions, learning, the robotics superstore, and embodied-AI services.">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="assets/style.css?v=20261201e">
+<link rel="stylesheet" href="assets/style.css?v=20261202a">
 <link rel="icon" href="assets/favicon.svg">
 <script src="assets/i18n.js?v=20261120zh"></script>
 <script src="assets/inquiry.js?v=20261120zh"></script>
@@ -341,9 +341,9 @@ var HI_LOGO = {
 </section>
 
 <!-- ============ the two competitions ============ -->
-<!-- 12-01 方案 D (分支 home-dark-orbit-hover, 厂长: 两个赛事都只放 logo, 鼠标放上再展开): 背景 = logo 图形玩法的第 5 种「轨道」(canvas.orbit-bg, 铺满这个 section, 脚本在 section 下面), Hitch Interactive 的 logo 在正中间 (.orbit-hub 是给它留的空位);
-     左右各一个赛事的字标, 鼠标放上 (或键盘选中) 才展开赛事名 / 一段话 / 按钮 (.comp-more), 整块是一个链接; 没有鼠标的设备 (手机 / 平板) 和窄屏一直是展开的。
-     其它方案: A (照片卡片盖在图形上) = 分支 home-dark, B (图形单独放在卡片上方) = home-dark-orbit-top, C (字一直摆着) = home-dark-orbit-hub -->
+<!-- 12-02 方案 E (分支 home-dark-orbit-side, 厂长: 左右对称看着僵): 不对称。背景 = logo 图形玩法的第 5 种「轨道」(canvas.orbit-bg, 铺满这个 section, 脚本在 section 下面), Hitch Interactive 的 logo 放大偏在右边 (.orbit-hub 是给它留的空位), 轨道从右边和上下出画;
+     两个赛事在左边叠成两行, 都是字标, 一次只展开一个 (.comp.open 才露出 .comp-more: 赛事名 / 一段话 / 按钮), 默认展开第一个, 鼠标放到 / 键盘选中另一个就换过去 (脚本在轨道脚本后面); 整行是一个链接; 没有鼠标的设备和窄屏两个都展开。
+     其它方案: A (照片卡片盖在图形上) = 分支 home-dark, B (图形单独放在卡片上方) = home-dark-orbit-top, C (左右对称, 字一直摆着) = home-dark-orbit-hub, D (左右对称, 鼠标放上展开) = home-dark-orbit-hover -->
 <section class="band-black comps-sec">
   <canvas class="orbit-bg" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -351,7 +351,7 @@ var HI_LOGO = {
     <!-- 11-24 厂长: 老板不喜欢「进入竞技场」这个说法, 赛项这块要 exciting 一点。两条细横条 (.strip) 换成两张并排的大照片卡 (.comp): 上面一张比赛照片, 下面 logo / 赛事名 (从正文里提出来当标题) / 一段话 / 按钮, 整张卡一个链接进各自的页面; 按钮改叫「了解赛事」。
          照片 1600×1000: comp-racing.jpg = hitchopen.ai 首页那张天门洞下的赛车追拍, comp-hope.jpg = 进博会机器人对打击球 (怎么裁的见 源素材/comp-photos/make_comp_photos.py) -->
     <div class="comps">
-    <a class="comp" href="https://hitchopen.ai/racing.html" target="_blank" rel="noopener">
+    <a class="comp open" href="https://hitchopen.ai/racing.html" target="_blank" rel="noopener">
       <div class="comp-logo"><img class="tall" src="assets/hitchopen-red.svg" alt="Hitch Open"></div>
       <div class="comp-more"><div class="comp-more-in">
         <h3 data-zh="Hitch Open <span class='nb'>世界AI</span><span class='nb'>竞速锦标赛</span>">Hitch Open World AI Racing Championships</h3>
@@ -387,10 +387,7 @@ var HI_LOGO = {
   var LINE = '255,178,122', GLOW = '255,100,0';
   var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0, geo = null;
-  /* 左右两边的线: 平时 (只有字标) 留 HI 这么亮, 哪边的字展开了哪边压到 LO; 没有鼠标的设备字一直展开, 两边一直是 LO */
-  var HI = .36, LO = .14, comps = hub.parentNode.querySelectorAll('.comp');
-  var noHover = !!window.matchMedia && matchMedia('(hover:none)').matches;
-  var dimT = [noHover ? LO : HI, noHover ? LO : HI], dimC = dimT.slice();
+  var DIM = .16;                                        /* 字后面的线压到多淡 */
   /* 外轮廓上按长度均匀取 720 个点 (卫星沿着轮廓跑用) */
   var PTS = (function () {
     var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), el = document.createElementNS(NS, 'path'), a = [], len, i, q;
@@ -474,36 +471,35 @@ var HI_LOGO = {
     geo = {narrow: hr.width > cm.width * .8, x0: hx, x1: hx + hr.width, e: hr.width * .2, y1: hy + hr.height};
     draw(t0);
   }
-  function fade() {                                     /* 只留 hub 那一块是亮的 */
-    var g, l = 'rgba(0,0,0,' + dimC[0].toFixed(3) + ')', r = 'rgba(0,0,0,' + dimC[1].toFixed(3) + ')', lo = 'rgba(0,0,0,' + LO + ')';
-    if (geo.narrow) {                                   /* 窄屏: 图形在上, 字在下面 (一直展开): 从上往下淡 */
+  function fade() {                                     /* 字后面的线压淡 */
+    var g, d = 'rgba(0,0,0,' + DIM + ')';
+    if (geo.narrow) {                                   /* 窄屏: 图形在上, 字在下面: 从上往下淡 */
       g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#000'); g.addColorStop(Math.min(1, (geo.y1 - 40) / h), '#000'); g.addColorStop(Math.min(1, (geo.y1 + 30) / h), lo); g.addColorStop(1, lo);
-    } else {                                            /* 宽屏: 赛事在左右两边: 中间亮, 两边淡 */
+      g.addColorStop(0, '#000'); g.addColorStop(Math.min(1, (geo.y1 - 40) / h), '#000'); g.addColorStop(Math.min(1, (geo.y1 + 30) / h), d); g.addColorStop(1, d);
+    } else {                                            /* 宽屏: 字在左边, 图形在右边: 左边淡, 往右亮起来 */
       g = ctx.createLinearGradient(0, 0, w, 0);
-      g.addColorStop(0, l); g.addColorStop(Math.max(0, geo.x0 - 8) / w, l); g.addColorStop((geo.x0 + geo.e) / w, '#000');
-      g.addColorStop((geo.x1 - geo.e) / w, '#000'); g.addColorStop(Math.min(w, geo.x1 + 8) / w, r); g.addColorStop(1, r);
+      g.addColorStop(0, d); g.addColorStop(Math.max(0, geo.x0 - 60) / w, d); g.addColorStop(Math.min(w, geo.x0 + geo.e) / w, '#000'); g.addColorStop(1, '#000');
     }
     return g;
   }
   function frame(now) {
-    var dt = Math.min(.1, Math.max(0, now / 1000 - t0)), k = 1 - Math.exp(-dt * 7);
-    dimC[0] += (dimT[0] - dimC[0]) * k; dimC[1] += (dimT[1] - dimC[1]) * k;
     raf = 0; t0 = now / 1000; draw(t0);
     if (visible) raf = requestAnimationFrame(frame);
   }
-  if (!noHover) [0, 1].forEach(function (i) {
-    function set(open) { return function () { dimT[i] = open ? LO : HI; if (still) { dimC[i] = dimT[i]; draw(t0); } }; }
-    if (!comps[i]) return;
-    comps[i].addEventListener('mouseenter', set(true)); comps[i].addEventListener('mouseleave', set(false));
-    comps[i].addEventListener('focus', set(true)); comps[i].addEventListener('blur', set(false));
-  });
   var ro = new ResizeObserver(resize); ro.observe(cv); ro.observe(hub); resize();
   if (still) return;
   new IntersectionObserver(function (es) {
     visible = es[es.length - 1].isIntersecting;
     if (visible && !raf) raf = requestAnimationFrame(frame);
   }, {rootMargin: '100px'}).observe(cv);
+})();
+</script>
+<script>
+/* 两个赛事一次只展开一个: 鼠标放到 / 键盘选中哪个, 哪个加上 .open, 另一个收起来 (离开不收, 所以总有一个是开的) */
+(function () {
+  var cs = document.querySelectorAll('.comps .comp'), i;
+  function open(el) { return function () { for (var j = 0; j < cs.length; j++) cs[j].classList[cs[j] === el ? 'add' : 'remove']('open'); }; }
+  for (i = 0; i < cs.length; i++) { cs[i].addEventListener('mouseenter', open(cs[i])); cs[i].addEventListener('focus', open(cs[i])); }
 })();
 </script>
 
