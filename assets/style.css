@@ -132,7 +132,8 @@ details ol{margin:10px 0 0 22px}
 .comps-sec{position:relative;overflow:hidden}
 .comps-sec .wrap{position:relative;z-index:1}
 .orbit-bg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-.comps{position:relative;display:grid;grid-template-columns:minmax(0,44%);align-content:center;min-height:560px}
+/* 12-02 厂长: 赛项内容往右往中间挪, 离图形近一点: 左边空出 12% (padding-left; .orbit-hub 是绝对定位, 不受影响) */
+.comps{position:relative;display:grid;grid-template-columns:minmax(0,42%);align-content:center;min-height:560px;padding-left:12%}
 .orbit-hub{position:absolute;left:52%;right:0;top:-60px;bottom:-60px}
 .comp{display:block;padding:34px 0;color:var(--ink)}
 .comp:hover{color:var(--ink)}
@@ -149,7 +150,7 @@ details ol{margin:10px 0 0 22px}
 @media(hover:none){.comp-more{grid-template-rows:1fr;opacity:1}}
 @media(prefers-reduced-motion:reduce){.comp-more{transition:none}}
 @media(max-width:960px){
-  .comps{grid-template-columns:1fr;min-height:0}
+  .comps{grid-template-columns:1fr;min-height:0;padding-left:0}
   .orbit-hub{position:static;order:-1;height:340px;margin-bottom:6px}
   .comp-logo{height:52px}
   .comp-logo img.word{width:130px}
