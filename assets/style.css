@@ -137,10 +137,10 @@ details ol{margin:10px 0 0 22px}
 .comp{display:block;padding:34px 0;color:var(--ink)}
 .comp:hover{color:var(--ink)}
 .comp:last-child{border-top:1px solid var(--line)}
-/* 字标: .tall 两行字标按高放, .word 一行字标按宽放 */
-.comp-logo{height:56px;display:flex;align-items:center}
+/* 字标: .tall 两行字标 (Hitch Open) 按高放, .word 一行字标 (HOPE) 按宽放。12-02 厂长: HOPE 看着比 Hitch Open 大, 两个视觉上统一: 字母高度对齐 (HOPE 字母高 ≈ Hitch Open 一行字母的高, 略高一点补它只有一行), 所以 HOPE 的宽 = Hitch Open 高的 2.5 倍, 改一个另一个跟着改 */
+.comp-logo{height:60px;display:flex;align-items:center}
 .comp-logo img.tall{height:100%;width:auto}
-.comp-logo img.word{width:196px;height:auto}
+.comp-logo img.word{width:150px;height:auto}
 .comp-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .35s}
 .comp-more-in{min-height:0;overflow:hidden}
 .comp.open .comp-more,.comp:hover .comp-more,.comp:focus-visible .comp-more{grid-template-rows:1fr;opacity:1}
@@ -151,8 +151,8 @@ details ol{margin:10px 0 0 22px}
 @media(max-width:960px){
   .comps{grid-template-columns:1fr;min-height:0}
   .orbit-hub{position:static;order:-1;height:340px;margin-bottom:6px}
-  .comp-logo{height:48px}
-  .comp-logo img.word{width:168px}
+  .comp-logo{height:52px}
+  .comp-logo img.word{width:130px}
   .comp-more{grid-template-rows:1fr;opacity:1}
   .comp h3{margin-top:22px}
   .comp:last-child{padding-bottom:0}
@@ -454,8 +454,8 @@ footer a:hover{color:#fff}
   .code-frame{padding:16px}
   .code pre{font-size:12px}
   .strip{padding:22px}
-  .comp-logo{height:40px}
-  .comp-logo img.word{width:140px}
+  .comp-logo{height:44px}
+  .comp-logo img.word{width:110px}
   .comp h3{font-size:21px;margin-top:18px}
   .strip .strip-logo{flex:0 0 auto;max-width:100%;height:auto}
   .strip .strip-logo img{width:auto;max-width:100%;max-height:48px}
