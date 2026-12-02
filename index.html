@@ -6,7 +6,7 @@
 <title>Hitch Interactive | A Hitchhiker's Guide to Embodied AI</title>
 <meta name="description" content="Hitch Interactive is the Physical-AI hub: competitions, learning, the robotics superstore, and embodied-AI services.">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="assets/style.css?v=20261201b">
+<link rel="stylesheet" href="assets/style.css?v=20261201d">
 <link rel="icon" href="assets/favicon.svg">
 <script src="assets/i18n.js?v=20261120zh"></script>
 <script src="assets/inquiry.js?v=20261120zh"></script>
@@ -341,7 +341,8 @@ var HI_LOGO = {
 </section>
 
 <!-- ============ the two competitions ============ -->
-<!-- 12-01 厂长定: 这一块的背景 = logo 图形玩法的第 5 种「轨道」(canvas.orbit-bg, 脚本在这个 section 下面); 卡片不透明, 图形从卡片四周和中间的缝里露出来 -->
+<!-- 12-01 方案 C (分支 home-dark-orbit-hub, 厂长: 后面的图形大一点, 前面不要图, 更简单): 背景 = logo 图形玩法的第 5 种「轨道」(canvas.orbit-bg, 铺满这个 section, 脚本在 section 下面), logo 在正中间 (.orbit-hub 是给它留的空位);
+     两个赛项去掉照片和卡片框, 只剩字, 一左一右; 窄屏: 图形在上, 两个赛项在下面排成一列。方案 A (照片卡片盖在图形上) = 分支 home-dark, 方案 B (图形单独放在卡片上方) = 分支 home-dark-orbit-top -->
 <section class="band-black comps-sec">
   <canvas class="orbit-bg" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -350,7 +351,6 @@ var HI_LOGO = {
          照片 1600×1000: comp-racing.jpg = hitchopen.ai 首页那张天门洞下的赛车追拍, comp-hope.jpg = 进博会机器人对打击球 (怎么裁的见 源素材/comp-photos/make_comp_photos.py) -->
     <div class="comps">
     <a class="comp" href="https://hitchopen.ai/racing.html" target="_blank" rel="noopener">
-      <div class="comp-media"><img src="assets/comp-racing.jpg" alt="An autonomous race car at speed below Tianmen Cave on Tianmen Mountain" loading="lazy"></div>
       <div class="comp-body">
         <div class="comp-logo"><img class="tall" src="assets/hitchopen-red.svg" alt="Hitch Open"></div>
         <h3 data-zh="Hitch Open <span class='nb'>世界AI</span><span class='nb'>竞速锦标赛</span>">Hitch Open World AI Racing Championships</h3>
@@ -359,8 +359,9 @@ var HI_LOGO = {
       </div>
     </a>
 
+    <div class="orbit-hub" aria-hidden="true"></div>
+
     <a class="comp" href="https://hitchopen.ai/hope.html" target="_blank" rel="noopener">
-      <div class="comp-media"><img src="assets/comp-hope.jpg" alt="A humanoid robot in a Hitch Open jersey returning a ball in an AI ping-pong rally" loading="lazy"></div>
       <div class="comp-body">
         <div class="comp-logo"><img class="word" src="assets/hope-red.svg" alt="HOPE"></div>
         <h3 data-zh="Hitch Open AI <span class='nb'>自主决策</span><span class='nb'>乒乓挑战赛</span>">HOPE AI Challenge</h3>
@@ -377,14 +378,15 @@ var HI_LOGO = {
    圈不停地从最外面的轨道往 logo 收, 每收到一圈 logo 亮一下。不跟鼠标。自己写的 canvas, 不用任何库, 不请求任何外部资源。路径 = 上面的 HI_LOGO。
    滚出屏幕就停; 系统设了「减少动态效果」= 只画一张不动的; 浏览器太旧 = 什么都不画 (就是原来的黑底) */
 (function () {
-  var cv = document.querySelector('.orbit-bg');
-  if (!cv || !cv.getContext || !window.Path2D || !window.ResizeObserver || !window.IntersectionObserver || !window.HI_LOGO) return;
+  var cv = document.querySelector('.orbit-bg'), hub = document.querySelector('.orbit-hub');
+  if (!cv || !hub || !cv.getContext || !window.Path2D || !window.ResizeObserver || !window.IntersectionObserver || !window.HI_LOGO) return;
   var OUTER = new Path2D(HI_LOGO.outer), INNER = new Path2D(HI_LOGO.inner);
   var LW = 247, LH = 272, C = {x: 123.2, y: 150};       /* 轨道和圈都以 C 为中心放大 / 缩小 (logo 中间偏下, 小 H 的位置) */
   var K = .86, M = 3, F0 = 1.9, F1 = 3.3;               /* 圈的间距; 3 条轨道, 从 logo 的 1.9 倍到 3.3 倍 */
   var LINE = '255,178,122', GLOW = '255,100,0';
   var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0;
+  var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0, fade = null;
+  var DIM = .16;                                        /* 字后面的线压到多淡 */
   /* 外轮廓上按长度均匀取 720 个点 (卫星沿着轮廓跑用) */
   var PTS = (function () {
     var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), el = document.createElementNS(NS, 'path'), a = [], len, i, q;
@@ -448,21 +450,40 @@ var HI_LOGO = {
     glow(14); ring(1, .95, 1.6);
     ctx.shadowBlur = 0;
     ring(1, .75, 1.3, INNER);
+    /* 字后面的线压淡 (只留 hub 那一块是亮的) */
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.fillStyle = fade; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'source-over';
   }
   function resize() {
     w = cv.clientWidth; h = cv.clientHeight;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (w * h * dpr * dpr > 6e6) dpr = Math.max(1, Math.sqrt(6e6 / (w * h)));     /* 画布别太大 */
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    S = Math.min(h * .5 / LH, w * .54 / LW);            /* logo 高 = 板块高的一半 (手机上按宽度), 摆在板块正中间: logo 本身在卡片后面, 露在卡片四周的是轨道、卫星和往里收的圈 */
-    ox = w / 2 - C.x * S; oy = h / 2 - C.y * S;
+    /* logo 摆在 .orbit-hub 正中间, 大小跟着它走; 轨道和往里收的圈比它大得多, 铺到字后面和板块外面 (被板块裁掉) */
+    var cr = cv.getBoundingClientRect(), hr = hub.getBoundingClientRect(), cm = hub.parentNode.getBoundingClientRect();
+    var hx = hr.left - cr.left, hy = hr.top - cr.top, dim = 'rgba(0,0,0,' + DIM + ')', e;
+    if (!w || !h || !hr.width) return;
+    S = Math.min(hr.width * .62 / LW, hr.height * .62 / LH);
+    ox = hx + hr.width / 2 - LW / 2 * S; oy = hy + hr.height / 2 - LH / 2 * S;
+    if (hr.width > cm.width * .8) {                     /* 窄屏: 图形在上, 字在下面: 从上往下淡 */
+      fade = ctx.createLinearGradient(0, 0, 0, h);
+      e = hy + hr.height;
+      fade.addColorStop(0, '#000'); fade.addColorStop(Math.min(1, (e - 40) / h), '#000'); fade.addColorStop(Math.min(1, (e + 30) / h), dim); fade.addColorStop(1, dim);
+    } else {                                            /* 宽屏: 字在左右两边: 中间亮, 两边淡 */
+      fade = ctx.createLinearGradient(0, 0, w, 0);
+      e = hr.width * .2;
+      fade.addColorStop(0, dim); fade.addColorStop(Math.max(0, hx - 8) / w, dim); fade.addColorStop((hx + e) / w, '#000');
+      fade.addColorStop((hx + hr.width - e) / w, '#000'); fade.addColorStop(Math.min(w, hx + hr.width + 8) / w, dim); fade.addColorStop(1, dim);
+    }
     draw(t0);
   }
   function frame(now) {
     raf = 0; t0 = now / 1000; draw(t0);
     if (visible) raf = requestAnimationFrame(frame);
   }
-  new ResizeObserver(resize).observe(cv); resize();
+  var ro = new ResizeObserver(resize); ro.observe(cv); ro.observe(hub); resize();
   if (still) return;
   new IntersectionObserver(function (es) {
     visible = es[es.length - 1].isIntersecting;
