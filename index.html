@@ -384,6 +384,7 @@ var HI_LOGO = {
   var OUTER = new Path2D(HI_LOGO.outer), INNER = new Path2D(HI_LOGO.inner);
   var LW = 247, LH = 272, C = {x: 123.2, y: 150};       /* 轨道和圈都以 C 为中心放大 / 缩小 (logo 中间偏下, 小 H 的位置) */
   var K = .86, M = 3, F0 = 1.9, F1 = 3.3;               /* 圈的间距; 3 条轨道, 从 logo 的 1.9 倍到 3.3 倍 */
+  var RINGS = false;                                    /* 往 logo 里收的那一圈一圈: 12-02 厂长说先关掉看看效果 (改回 true 就回来; 关着的时候 logo 也不跟着一下一下地亮, 亮度不变) */
   var LINE = '255,178,122', GLOW = '255,100,0';
   var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0, geo = null;
@@ -415,11 +416,11 @@ var HI_LOGO = {
   function X(p, f) { return ox + (C.x * (1 - f) + p.x * f) * S; }
   function Y(p, f) { return oy + (C.y * (1 - f) + p.y * f) * S; }
   function draw(t) {
-    var lk = -Math.log(K), phase = still ? .35 : t * .5, pulse = Math.exp(-(phase % 1) * 3.5), i, j, f, s, q, cnt, u, tail, a, b, hd, SEG = 28;
+    var lk = -Math.log(K), phase = still ? .35 : t * .5, pulse = RINGS ? Math.exp(-(phase % 1) * 3.5) : .3, i, j, f, s, q, cnt, u, tail, a, b, hd, SEG = 28;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
     /* 往里收的圈: 离 logo 越近越亮 */
-    for (j = Math.ceil(Math.log(F1) / lk) + 1; j >= 1; j--) {
+    for (j = RINGS ? Math.ceil(Math.log(F1) / lk) + 1 : 0; j >= 1; j--) {
       f = Math.exp((j - phase % 1) * lk);
       if (f > F1) continue;
       ring(f, (1 - smooth(F1 * .82, F1, f)) * (.05 + .45 * Math.pow((F1 - f) / (F1 - 1), 1.7)), 1);
