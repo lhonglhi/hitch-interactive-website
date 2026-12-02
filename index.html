@@ -6,7 +6,7 @@
 <title>Hitch Interactive | A Hitchhiker's Guide to Embodied AI</title>
 <meta name="description" content="Hitch Interactive is the Physical-AI hub: competitions, learning, the robotics superstore, and embodied-AI services.">
 <meta name="theme-color" content="#0A0A0A">
-<link rel="stylesheet" href="assets/style.css?v=20261201a">
+<link rel="stylesheet" href="assets/style.css?v=20261201b">
 <link rel="icon" href="assets/favicon.svg">
 <script src="assets/i18n.js?v=20261120zh"></script>
 <script src="assets/inquiry.js?v=20261120zh"></script>
@@ -49,15 +49,22 @@
   </div>
 </div>
 <script>
+/* Hitch Interactive logo 的两条路径, 官方文件 HI-Logo2.svg 原样 (坐标系 247×272): outer = 外轮廓, inner = 中间的小 H。下面 hero 和赛项板块的两段 canvas 脚本共用 */
+var HI_LOGO = {
+  outer: "M197.379 50.1285C185.183 50.1296 173.424 54.6746 164.398 62.8767C155.372 71.0788 149.725 82.3496 148.56 94.49C148.502 95.5966 148.011 96.6357 147.193 97.3827C146.374 98.1297 145.294 98.5243 144.187 98.481C143.08 98.4378 142.034 97.9603 141.276 97.1517C140.519 96.3431 140.11 95.2684 140.139 94.1607V70.2772V70.0695C140.139 51.4859 132.756 33.6636 119.616 20.523C106.475 7.3824 88.6531 0 70.0695 0C51.486 0 33.6632 7.3824 20.5227 20.523C7.38216 33.6636 0 51.4859 0 70.0695C0.00698231 70.1385 0.00698231 70.2082 0 70.2772V210.402C0.427237 226.508 6.99703 241.842 18.3632 253.262C29.7293 264.682 45.0315 271.323 61.1358 271.826C77.24 272.329 92.9273 266.656 104.984 255.968C117.041 245.279 124.555 230.386 125.986 214.337C126.05 213.265 126.521 212.259 127.303 211.523C128.085 210.787 129.119 210.379 130.193 210.38H130.322C131.396 210.379 132.43 210.787 133.212 211.523C133.994 212.259 134.465 213.265 134.529 214.337C135.514 228.85 142.103 242.41 152.904 252.153C163.705 261.896 177.871 267.057 192.407 266.546C206.944 266.035 220.713 259.892 230.803 249.415C240.893 238.938 246.513 224.948 246.477 210.402V98.3679C246.279 85.4868 241.016 73.2018 231.827 64.1731C222.638 55.1444 210.261 50.0987 197.379 50.1285Z",
+  inner: "M154.975 121.481C151.41 121.481 147.99 122.898 145.469 125.419C142.947 127.94 141.531 131.36 141.531 134.926V139.784C141.471 141.681 140.677 143.48 139.314 144.801C137.951 146.122 136.127 146.861 134.229 146.861C132.332 146.861 130.508 146.122 129.145 144.801C127.782 143.48 126.987 141.681 126.928 139.784V127.556C127.007 124.296 126.433 121.054 125.24 118.02C124.047 114.985 122.259 112.22 119.982 109.887C117.704 107.554 114.983 105.7 111.979 104.434C108.974 103.168 105.746 102.516 102.486 102.516C99.2256 102.516 95.9979 103.168 92.9932 104.434C89.9886 105.7 87.2675 107.554 84.9901 109.887C82.7127 112.22 80.925 114.985 79.7321 118.02C78.5393 121.054 77.9654 124.296 78.0443 127.556V176.59C78.2439 181.967 80.5205 187.057 84.3953 190.791C88.2702 194.525 93.4415 196.611 98.8224 196.611C104.203 196.611 109.375 194.525 113.25 190.791C117.125 187.057 119.401 181.967 119.601 176.59V169.248C119.66 167.351 120.455 165.552 121.818 164.231C123.181 162.91 125.004 162.172 126.902 162.172C128.8 162.172 130.624 162.91 131.987 164.231C133.349 165.552 134.145 167.351 134.204 169.248C134.375 173.684 136.26 177.879 139.463 180.952C142.665 184.024 146.936 185.734 151.375 185.72C155.813 185.706 160.073 183.97 163.256 180.877C166.44 177.785 168.299 173.577 168.441 169.141V134.961C168.443 133.192 168.096 131.439 167.42 129.804C166.744 128.169 165.753 126.682 164.502 125.43C163.252 124.178 161.767 123.185 160.132 122.508C158.497 121.83 156.745 121.481 154.975 121.481Z"
+};
+</script>
+<script>
 /* hero 互动 (12-01 厂长定, 用 logo 图形玩法的第 1 种「套圈」): logo 外轮廓里面一圈套一圈, 圈一层层朝鼠标那边收, 外面的圈先动, 里面的慢一拍;
    鼠标 2.5 秒没动 / 手机上 (没有鼠标) = 自己慢慢晃。自己写的 canvas, 不用任何库, 不请求任何外部资源 (中国也一样能用)。
    外轮廓和光晕是背景图 assets/hero-h-rim.svg (不动), canvas 只画里面那几圈细线; 位置和大小从 .hero-art 的 background-size 算, 跟背景图对得上。
-   轮廓路径 = 官方文件 HI-Logo2.svg 的外轮廓原样 (坐标系 247×272; 同 源素材/logo-play)。
+   轮廓路径 = 上面的 HI_LOGO.outer (同 源素材/logo-play)。
    系统设了「减少动态效果」= 只画一次, 不动; 浏览器太旧 (没有 Path2D / ResizeObserver) = 只有背景图; 滚出屏幕就停 */
 (function () {
   var hero = document.querySelector('.hero.brand'), art = hero && hero.querySelector('.hero-art'), cv = art && art.querySelector('canvas');
   if (!cv || !cv.getContext || !window.Path2D || !window.ResizeObserver || !window.IntersectionObserver) return;
-  var OUTER = new Path2D("M197.379 50.1285C185.183 50.1296 173.424 54.6746 164.398 62.8767C155.372 71.0788 149.725 82.3496 148.56 94.49C148.502 95.5966 148.011 96.6357 147.193 97.3827C146.374 98.1297 145.294 98.5243 144.187 98.481C143.08 98.4378 142.034 97.9603 141.276 97.1517C140.519 96.3431 140.11 95.2684 140.139 94.1607V70.2772V70.0695C140.139 51.4859 132.756 33.6636 119.616 20.523C106.475 7.3824 88.6531 0 70.0695 0C51.486 0 33.6632 7.3824 20.5227 20.523C7.38216 33.6636 0 51.4859 0 70.0695C0.00698231 70.1385 0.00698231 70.2082 0 70.2772V210.402C0.427237 226.508 6.99703 241.842 18.3632 253.262C29.7293 264.682 45.0315 271.323 61.1358 271.826C77.24 272.329 92.9273 266.656 104.984 255.968C117.041 245.279 124.555 230.386 125.986 214.337C126.05 213.265 126.521 212.259 127.303 211.523C128.085 210.787 129.119 210.379 130.193 210.38H130.322C131.396 210.379 132.43 210.787 133.212 211.523C133.994 212.259 134.465 213.265 134.529 214.337C135.514 228.85 142.103 242.41 152.904 252.153C163.705 261.896 177.871 267.057 192.407 266.546C206.944 266.035 220.713 259.892 230.803 249.415C240.893 238.938 246.513 224.948 246.477 210.402V98.3679C246.279 85.4868 241.016 73.2018 231.827 64.1731C222.638 55.1444 210.261 50.0987 197.379 50.1285Z");
+  var OUTER = new Path2D(HI_LOGO.outer);
   var N = 7, K = .86, LAG = 12;                 /* 7 圈, 每圈是外面那圈的 0.86 倍; 拖尾分 12 级 */
   var BASE = {x: 123.2, y: 158}, R = {x: 62, y: 46};   /* 圈默认往 BASE 收 (同原来那张静态图); 鼠标最多把这个点带偏 R */
   var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -334,7 +341,9 @@
 </section>
 
 <!-- ============ the two competitions ============ -->
-<section class="band-black">
+<!-- 12-01 厂长定: 这一块的背景 = logo 图形玩法的第 5 种「轨道」(canvas.orbit-bg, 脚本在这个 section 下面); 卡片不透明, 图形从卡片四周和中间的缝里露出来 -->
+<section class="band-black comps-sec">
+  <canvas class="orbit-bg" aria-hidden="true"></canvas>
   <div class="wrap">
     <!-- 两个赛项各自成条, 各自的按钮进各自的页面。logo 11-24 厂长定: 老板不要带中文字的, 换成 brand/hitchopen/ 里的官方原文件 (Hitch Open 字标 / HOPE 字标); 两个颜色统一成品牌红 #CD202B (厂长定): HOPE 原文件就是红的, Hitch Open 是白色原文件只把填色改成品牌红 (assets/hitchopen-red.svg, 路径没动); 之前带中文的 hitchopen-racing-white.svg / hope-white.svg 还在 assets 里 -->
     <!-- 11-24 厂长: 老板不喜欢「进入竞技场」这个说法, 赛项这块要 exciting 一点。两条细横条 (.strip) 换成两张并排的大照片卡 (.comp): 上面一张比赛照片, 下面 logo / 赛事名 (从正文里提出来当标题) / 一段话 / 按钮, 整张卡一个链接进各自的页面; 按钮改叫「了解赛事」。
@@ -362,6 +371,105 @@
     </div>
   </div>
 </section>
+
+<script>
+/* 赛项板块的背景 (12-01 厂长定, logo 图形玩法的第 5 种「轨道 · Powered from orbit」): 中间是 Hitch Interactive 的 logo, 外面几条同形的轨道, 亮点 (卫星) 拖着尾巴沿轨道跑;
+   圈不停地从最外面的轨道往 logo 收, 每收到一圈 logo 亮一下。不跟鼠标。自己写的 canvas, 不用任何库, 不请求任何外部资源。路径 = 上面的 HI_LOGO。
+   滚出屏幕就停; 系统设了「减少动态效果」= 只画一张不动的; 浏览器太旧 = 什么都不画 (就是原来的黑底) */
+(function () {
+  var cv = document.querySelector('.orbit-bg');
+  if (!cv || !cv.getContext || !window.Path2D || !window.ResizeObserver || !window.IntersectionObserver || !window.HI_LOGO) return;
+  var OUTER = new Path2D(HI_LOGO.outer), INNER = new Path2D(HI_LOGO.inner);
+  var LW = 247, LH = 272, C = {x: 123.2, y: 150};       /* 轨道和圈都以 C 为中心放大 / 缩小 (logo 中间偏下, 小 H 的位置) */
+  var K = .86, M = 3, F0 = 1.9, F1 = 3.3;               /* 圈的间距; 3 条轨道, 从 logo 的 1.9 倍到 3.3 倍 */
+  var LINE = '255,178,122', GLOW = '255,100,0';
+  var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0;
+  /* 外轮廓上按长度均匀取 720 个点 (卫星沿着轮廓跑用) */
+  var PTS = (function () {
+    var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), el = document.createElementNS(NS, 'path'), a = [], len, i, q;
+    svg.setAttribute('width', 0); svg.setAttribute('height', 0); svg.style.position = 'absolute';
+    el.setAttribute('d', HI_LOGO.outer); svg.appendChild(el); document.body.appendChild(svg);
+    len = el.getTotalLength();
+    for (i = 0; i < 720; i++) { q = el.getPointAtLength(len * i / 720); a.push({x: q.x, y: q.y}); }
+    document.body.removeChild(svg);
+    return a;
+  })();
+  function onPath(u) {                          /* 轮廓上第 u 圈 (0–1 绕一整圈) 的位置 */
+    var v = (u % 1 + 1) % 1 * PTS.length, i = Math.floor(v), a = PTS[i], b = PTS[(i + 1) % PTS.length], t = v - i;
+    return {x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t};
+  }
+  function smooth(a, b, v) { var t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); }
+  function ring(f, alpha, lw, path) {           /* 画一圈: path 以 C 为中心缩放 f 倍; 线宽不跟着缩放 */
+    if (alpha <= .004) return;
+    var s = S * f;
+    ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (ox + C.x * (1 - f) * S), dpr * (oy + C.y * (1 - f) * S));
+    ctx.lineWidth = lw / s;
+    ctx.strokeStyle = 'rgba(' + LINE + ',' + Math.min(1, alpha).toFixed(3) + ')';
+    ctx.stroke(path || OUTER);
+  }
+  function glow(px) { ctx.shadowColor = 'rgba(' + GLOW + ',.95)'; ctx.shadowBlur = px * dpr; }
+  function X(p, f) { return ox + (C.x * (1 - f) + p.x * f) * S; }
+  function Y(p, f) { return oy + (C.y * (1 - f) + p.y * f) * S; }
+  function draw(t) {
+    var lk = -Math.log(K), phase = still ? .35 : t * .5, pulse = Math.exp(-(phase % 1) * 3.5), i, j, f, s, q, cnt, u, tail, a, b, hd, SEG = 28;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    /* 往里收的圈: 离 logo 越近越亮 */
+    for (j = Math.ceil(Math.log(F1) / lk) + 1; j >= 1; j--) {
+      f = Math.exp((j - phase % 1) * lk);
+      if (f > F1) continue;
+      ring(f, (1 - smooth(F1 * .82, F1, f)) * (.05 + .45 * Math.pow((F1 - f) / (F1 - 1), 1.7)), 1);
+    }
+    /* 轨道 + 卫星 (拖一条尾巴; 外面的轨道跑得慢) */
+    for (i = 0; i < M; i++) {
+      f = F0 + (F1 - F0) * i / (M - 1);
+      ring(f, .3 - .12 * i / (M - 1), 1);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round';
+      for (s = 0, cnt = 1 + (i + 1) % 2; s < cnt; s++) {
+        u = (still ? 0 : t * .16 / Math.pow(f, 1.5)) + i * .37 + s / cnt + .08; tail = .1 / f;
+        for (q = 0; q < SEG; q++) {
+          a = onPath(u - tail * (1 - q / SEG)); b = onPath(u - tail * (1 - (q + 1) / SEG));
+          ctx.strokeStyle = 'rgba(' + LINE + ',' + (.9 * Math.pow((q + 1) / SEG, 2)).toFixed(3) + ')'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(X(a, f), Y(a, f)); ctx.lineTo(X(b, f), Y(b, f)); ctx.stroke();
+        }
+        hd = onPath(u);
+        glow(12); ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(X(hd, f), Y(hd, f), 2.6, 0, 7); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+    /* logo: 里面铺一层淡淡的颜色, 跟着亮; 轮廓发光; 中间的小 H */
+    ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * ox, dpr * oy);
+    ctx.fillStyle = '#0A0A0A'; ctx.fill(OUTER);
+    ctx.fillStyle = 'rgba(' + GLOW + ',' + (.08 + .16 * pulse).toFixed(3) + ')'; ctx.fill(OUTER);
+    glow(46); ring(1, .4 + .5 * pulse, 1.6);
+    glow(14); ring(1, .95, 1.6);
+    ctx.shadowBlur = 0;
+    ring(1, .75, 1.3, INNER);
+  }
+  function resize() {
+    w = cv.clientWidth; h = cv.clientHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (w * h * dpr * dpr > 6e6) dpr = Math.max(1, Math.sqrt(6e6 / (w * h)));     /* 画布别太大 */
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    S = Math.min(h * .5 / LH, w * .54 / LW);            /* logo 高 = 板块高的一半 (手机上按宽度), 摆在板块正中间: logo 本身在卡片后面, 露在卡片四周的是轨道、卫星和往里收的圈 */
+    ox = w / 2 - C.x * S; oy = h / 2 - C.y * S;
+    draw(t0);
+  }
+  function frame(now) {
+    raf = 0; t0 = now / 1000; draw(t0);
+    if (visible) raf = requestAnimationFrame(frame);
+  }
+  new ResizeObserver(resize).observe(cv); resize();
+  if (still) return;
+  new IntersectionObserver(function (es) {
+    visible = es[es.length - 1].isIntersecting;
+    if (visible && !raf) raf = requestAnimationFrame(frame);
+  }, {rootMargin: '100px'}).observe(cv);
+})();
+</script>
 
 <!-- 愿景板块 (太空算力, section.orbit) 11-24 厂长说先去掉 (老板暂时不放); 样式还在 style.css, 文案在 git 历史 b6c5045 里, 要放回来从那里拿 -->
 

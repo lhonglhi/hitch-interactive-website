@@ -143,6 +143,12 @@ details ol{margin:10px 0 0 22px}
 .comp p{color:var(--muted);font-size:15px;margin-bottom:26px}
 .comp .btn{margin-top:auto}
 @media(max-width:720px){.comps{grid-template-columns:1fr}}
+/* 赛项板块的背景 (12-01 厂长定): logo 图形玩法的第 5 种「轨道」, 画在铺满这个 section 的 canvas 上 (脚本在 index.html 这个 section 下面); 卡片不透明 (试过半透明: 线从字后面穿过去, 乱), 图形从卡片四周和中间的缝里露出来 */
+.comps-sec{position:relative;overflow:hidden}
+.comps-sec .wrap{position:relative;z-index:1}
+.orbit-bg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+/* 手机上两张卡叠成一列, 几乎把图形全挡住, 只在两张卡中间的缝里露出一小条, 像坏了: 不画 (canvas 藏起来, 脚本看到它不在屏幕上就不跑) */
+@media(max-width:720px){.orbit-bg{display:none}}
 .strip .strip-logo{display:flex;align-items:center;justify-content:center;flex:0 0 260px;height:60px}
 .strip .strip-logo img{display:block;width:100%;height:auto}
 /* .tall = 两行叠着的字标 (Hitch Open): 按高度放, 不撑满宽 */
