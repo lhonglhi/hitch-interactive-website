@@ -384,7 +384,8 @@ var HI_LOGO = {
   var OUTER = new Path2D(HI_LOGO.outer), INNER = new Path2D(HI_LOGO.inner);
   var LW = 247, LH = 272, C = {x: 123.2, y: 150};       /* 轨道和圈都以 C 为中心放大 / 缩小 (logo 中间偏下, 小 H 的位置) */
   var K = .86, M = 3, F0 = 1.9, F1 = 3.3;               /* 圈的间距; 3 条轨道, 从 logo 的 1.9 倍到 3.3 倍 */
-  var RINGS = true;                                     /* 往 logo 里收的那一圈一圈 (力场): 12-02 厂长关掉看过, 又说打开 (和长拖尾一起看); false = 不画, logo 也不跟着一下一下地亮 */
+  var RINGS = false;                                    /* 往 logo 里收的那一圈一圈 (力场): 12-02 厂长关掉看过, 打开又看过, 定了关 (太复杂); true = 画, logo 跟着一下一下地亮 */
+  var LOGO = .5;                                        /* logo 整体的亮度 (填色 / 描边 / 光晕 / 中间小 H 一起乘): 12-02 厂长说 logo 有点抢眼, 弱化: 1 → .5 */
   var TRACKS = false;                                   /* 3 条固定的轨道线: 12-02 厂长说也关掉, 只留移动的亮点和拖尾 (改回 true 就回来) */
   var TAIL = .32;                                       /* 拖尾的长度 (logo 一圈周长的几分之几; 每条轨道上拖尾一样长)。12-02 厂长说加长: .1 → .32, 不画轨道线也看得出轨迹的形状 */
   var LINE = '255,178,122', GLOW = '255,100,0';
@@ -414,7 +415,7 @@ var HI_LOGO = {
     ctx.strokeStyle = 'rgba(' + LINE + ',' + Math.min(1, alpha).toFixed(3) + ')';
     ctx.stroke(path || OUTER);
   }
-  function glow(px) { ctx.shadowColor = 'rgba(' + GLOW + ',.95)'; ctx.shadowBlur = px * dpr; }
+  function glow(px, a) { ctx.shadowColor = 'rgba(' + GLOW + ',' + (.95 * (a == null ? 1 : a)).toFixed(3) + ')'; ctx.shadowBlur = px * dpr; }
   function X(p, f) { return ox + (C.x * (1 - f) + p.x * f) * S; }
   function Y(p, f) { return oy + (C.y * (1 - f) + p.y * f) * S; }
   function draw(t) {
@@ -449,11 +450,11 @@ var HI_LOGO = {
     /* logo: 里面铺一层淡淡的颜色, 跟着亮; 轮廓发光; 中间的小 H */
     ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * ox, dpr * oy);
     ctx.fillStyle = '#0A0A0A'; ctx.fill(OUTER);
-    ctx.fillStyle = 'rgba(' + GLOW + ',' + (.08 + .16 * pulse).toFixed(3) + ')'; ctx.fill(OUTER);
-    glow(46); ring(1, .4 + .5 * pulse, 1.6);
-    glow(14); ring(1, .95, 1.6);
+    ctx.fillStyle = 'rgba(' + GLOW + ',' + ((.08 + .16 * pulse) * LOGO).toFixed(3) + ')'; ctx.fill(OUTER);
+    glow(46, LOGO); ring(1, (.4 + .5 * pulse) * LOGO, 1.6);
+    glow(14, LOGO); ring(1, .95 * LOGO, 1.6);
     ctx.shadowBlur = 0;
-    ring(1, .75, 1.3, INNER);
+    ring(1, .75 * LOGO, 1.3, INNER);
     /* 字后面的线压淡 (只留 hub 那一块是亮的) */
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'destination-in';
