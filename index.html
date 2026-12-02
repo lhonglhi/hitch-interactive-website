@@ -386,6 +386,7 @@ var HI_LOGO = {
   var K = .86, M = 3, F0 = 1.9, F1 = 3.3;               /* 圈的间距; 3 条轨道, 从 logo 的 1.9 倍到 3.3 倍 */
   var RINGS = false;                                    /* 往 logo 里收的那一圈一圈: 12-02 厂长说先关掉看看效果 (改回 true 就回来; 关着的时候 logo 也不跟着一下一下地亮, 亮度不变) */
   var TRACKS = false;                                   /* 3 条固定的轨道线: 12-02 厂长说也关掉, 只留移动的亮点和拖尾 (改回 true 就回来) */
+  var TAIL = .32;                                       /* 拖尾的长度 (logo 一圈周长的几分之几; 每条轨道上拖尾一样长)。12-02 厂长说加长: .1 → .32, 不画轨道线也看得出轨迹的形状 */
   var LINE = '255,178,122', GLOW = '255,100,0';
   var ctx = cv.getContext('2d'), still = !!window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
   var w = 0, h = 0, dpr = 1, S = 1, ox = 0, oy = 0, visible = false, raf = 0, t0 = 0, geo = null;
@@ -417,7 +418,7 @@ var HI_LOGO = {
   function X(p, f) { return ox + (C.x * (1 - f) + p.x * f) * S; }
   function Y(p, f) { return oy + (C.y * (1 - f) + p.y * f) * S; }
   function draw(t) {
-    var lk = -Math.log(K), phase = still ? .35 : t * .5, pulse = RINGS ? Math.exp(-(phase % 1) * 3.5) : .3, i, j, f, s, q, cnt, u, tail, a, b, hd, SEG = 28;
+    var lk = -Math.log(K), phase = still ? .35 : t * .5, pulse = RINGS ? Math.exp(-(phase % 1) * 3.5) : .3, i, j, f, s, q, cnt, u, tail, a, b, hd, SEG = 84;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
     /* 往里收的圈: 离 logo 越近越亮 */
@@ -431,9 +432,9 @@ var HI_LOGO = {
       f = F0 + (F1 - F0) * i / (M - 1);
       if (TRACKS) ring(f, .3 - .12 * i / (M - 1), 1);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.lineCap = 'round';
+      ctx.lineCap = 'butt';                             /* 拖尾是一小段一小段半透明的线接起来的: 用圆头的话接头处叠在一起, 看着像一串珠子 */
       for (s = 0, cnt = 1 + (i + 1) % 2; s < cnt; s++) {
-        u = (still ? 0 : t * .16 / Math.pow(f, 1.5)) + i * .37 + s / cnt + .08; tail = .1 / f;
+        u = (still ? 0 : t * .16 / Math.pow(f, 1.5)) + i * .37 + s / cnt + .08; tail = TAIL / f;
         for (q = 0; q < SEG; q++) {
           a = onPath(u - tail * (1 - q / SEG)); b = onPath(u - tail * (1 - (q + 1) / SEG));
           ctx.strokeStyle = 'rgba(' + LINE + ',' + (.9 * Math.pow((q + 1) / SEG, 2)).toFixed(3) + ')'; ctx.lineWidth = 1.6;
