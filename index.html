@@ -384,7 +384,7 @@ var HI_LOGO = {
   var OUTER = new Path2D(HI_LOGO.outer), INNER = new Path2D(HI_LOGO.inner);
   var LW = 247, LH = 272, C = {x: 123.2, y: 150};       /* 轨道和圈都以 C 为中心放大 / 缩小 (logo 中间偏下, 小 H 的位置) */
   var K = .86, M = 3, F0 = 1.9, F1 = 3.3;               /* 圈的间距; 3 条轨道, 从 logo 的 1.9 倍到 3.3 倍 */
-  var RINGS = false;                                    /* 往 logo 里收的那一圈一圈: 12-02 厂长说先关掉看看效果 (改回 true 就回来; 关着的时候 logo 也不跟着一下一下地亮, 亮度不变) */
+  var RINGS = true;                                     /* 往 logo 里收的那一圈一圈 (力场): 12-02 厂长关掉看过, 又说打开 (和长拖尾一起看); false = 不画, logo 也不跟着一下一下地亮 */
   var TRACKS = false;                                   /* 3 条固定的轨道线: 12-02 厂长说也关掉, 只留移动的亮点和拖尾 (改回 true 就回来) */
   var TAIL = .32;                                       /* 拖尾的长度 (logo 一圈周长的几分之几; 每条轨道上拖尾一样长)。12-02 厂长说加长: .1 → .32, 不画轨道线也看得出轨迹的形状 */
   var LINE = '255,178,122', GLOW = '255,100,0';
