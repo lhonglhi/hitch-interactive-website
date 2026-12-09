@@ -6,8 +6,9 @@
       var saved = localStorage.getItem('hitch-lang');
       if (saved === 'zh' || saved === 'en') return saved;
     } catch (e) {}
-    var nav = (navigator.languages || [navigator.language || '']).join(',').toLowerCase();
-    if (nav.indexOf('zh-cn') >= 0 || nav.indexOf('zh-hans') >= 0) return 'zh';
+    // 只看浏览器的首选语言 (第一个); 英文首选、中文只是备选的人 (如美国华人) 看英文
+    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    if (/^zh\b/.test(first)) return 'zh';
     try {
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       if (tz === 'Asia/Shanghai' || tz === 'Asia/Urumqi' || tz === 'Asia/Chongqing' || tz === 'Asia/Harbin') return 'zh';
@@ -25,12 +26,13 @@
     }
     var btn = document.getElementById('langToggle');
     if (btn) btn.textContent = lang === 'zh' ? 'EN' : '中文';
-    try { localStorage.setItem('hitch-lang', lang); } catch (e) {}
     window.__hitchLang = lang;
   }
 
   window.toggleLang = function () {
-    applyLang(window.__hitchLang === 'zh' ? 'en' : 'zh');
+    var next = window.__hitchLang === 'zh' ? 'en' : 'zh';
+    try { localStorage.setItem('hitch-lang', next); } catch (e) {} // 只记手动选的
+    applyLang(next);
   };
 
   // 手机页头的菜单按钮: 展开 / 收起导航; 点了导航里的链接或按 Esc 就收起
