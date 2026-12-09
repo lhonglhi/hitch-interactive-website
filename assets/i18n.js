@@ -1,21 +1,7 @@
 /* Hitch Interactive — bilingual EN/中文 + news carousel
-   Language rule: manual choice (saved) > browser locale zh-CN > timezone China mainland > English. */
+   Language rule: always English on load, no saved preference (manual toggle lasts for the page only). */
 (function () {
-  function detectLang() {
-    try {
-      var saved = localStorage.getItem('hitch-lang');
-      if (saved === 'zh' || saved === 'en') return saved;
-    } catch (e) {}
-    // 只看浏览器的首选语言 (第一个); 英文首选、中文只是备选的人 (如美国华人) 看英文
-    var first = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-    if (/^zh\b/.test(first)) return 'zh';
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (tz === 'Asia/Shanghai' || tz === 'Asia/Urumqi' || tz === 'Asia/Chongqing' || tz === 'Asia/Harbin') return 'zh';
-    } catch (e) {}
-    return 'en';
-  }
-
+  // 默认一律英文, 不识别浏览器语言, 也不记偏好; 点 EN / 中文 只在当前页面有效
   function applyLang(lang) {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     var nodes = document.querySelectorAll('[data-zh]');
@@ -30,9 +16,7 @@
   }
 
   window.toggleLang = function () {
-    var next = window.__hitchLang === 'zh' ? 'en' : 'zh';
-    try { localStorage.setItem('hitch-lang', next); } catch (e) {} // 只记手动选的
-    applyLang(next);
+    applyLang(window.__hitchLang === 'zh' ? 'en' : 'zh');
   };
 
   // 手机页头的菜单按钮: 展开 / 收起导航; 点了导航里的链接或按 Esc 就收起
@@ -48,7 +32,7 @@
   };
 
   document.addEventListener('DOMContentLoaded', function () {
-    applyLang(detectLang());
+    applyLang('en');
     var links = document.querySelectorAll('header nav a');
     for (var i = 0; i < links.length; i++) links[i].addEventListener('click', function () { setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });

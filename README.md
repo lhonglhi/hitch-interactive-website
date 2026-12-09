@@ -28,7 +28,7 @@ Save https://hitchinteractive.com/wp-content/uploads/2023/11/cropped-Logo300x100
 into  assets/logo.png  — all pages use it automatically (SVG wordmark is the fallback).
 
 ## Language auto-detection
-zh-CN browser locale or China-mainland timezone → Chinese; otherwise English.
+Always English on load (boss, 2026-12-08): no browser-locale or timezone detection, no saved preference; the EN / 中文 button only switches the current page.
 Manual EN/中文 toggle in the nav overrides and is remembered. For true geo-IP in
 production, front with Cloudflare and use the CF-IPCountry header.
 
